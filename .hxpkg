@@ -3,8 +3,7 @@
 		"profile": "default",
 		"pkgs": [
 			{
-				"name": "lime",
-				"link": "https://github.com/JS-Engine-things/lime-8.1.2"
+				"name": "lime"
 			},
 			{
 				"name": "openfl",

@@ -48,7 +48,7 @@ jobs:
           haxelib run hxpkg install --force
 
       - name: Compile
-        run: haxelib run lime build linux -D ${{ inputs.buildFlags || 'GITHUB_BUILD' }}
+        run: lime build linux -D ${{ inputs.buildFlags || 'GITHUB_BUILD' }}
 
       - name: Uploading artifact
         uses: actions/upload-artifact@main

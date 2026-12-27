@@ -52,7 +52,7 @@ jobs:
           haxelib run hxpkg install --force
 
       - name: Compile
-        run: arch -x86_64 haxelib run lime build macos -64 ${{ matrix.arch.compileFlag }} -D ${{ inputs.buildFlags || 'GITHUB_BUILD' }}
+        run: arch -x86_64 lime build macos -64 ${{ matrix.arch.compileFlag }} -D ${{ inputs.buildFlags || 'GITHUB_BUILD' }}
 
       - name: Tar files
         run: tar -zcvf AlterEngine.tar.gz -C export/release/macos/bin .

@@ -3,7 +3,6 @@ package;
 import flixel.FlxGame;
 import openfl.display.Sprite;
 import flixel.input.keyboard.FlxKey;
-import utils.SemanticVersion;
 import debug.FPSCounter;
 
 #if HSCRIPT_ALLOWED
@@ -21,7 +20,7 @@ import hxgamemode.GamemodeClient;
 #end
 
 class Main extends Sprite {
-	public static final engineVer:SemanticVersion = '0.1.5';
+	public static var engineVer:SemanticVersion;
 
 	public static var noTerminalColor:Bool = false;
 	public static var verbose:Bool = false;
@@ -39,6 +38,7 @@ class Main extends Sprite {
 
 	@:noCompletion
 	static function __init__():Void {
+		engineVer = lime.app.Application.current.meta.get('version');
 		#if (linux && !debug)
 		if (GamemodeClient.request_start() != 0)
 			Sys.println('Failed to request gamemode start: ${GamemodeClient.error_string()}...');

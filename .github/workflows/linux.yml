@@ -35,10 +35,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install LibVLC
+      - name: Install system libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y libvlc-dev libvlccore-dev
+          sudo apt-get install -y libvlc-dev libvlccore-dev libwayland-dev wayland-protocols libdecor-0-dev libxkbcommon-dev \
+            libegl1-mesa-dev libgl1-mesa-dev libglu1-mesa-dev libgbm-dev libdrm-dev libibus-1.0-dev libdbus-1-dev libudev-dev \
+            libx11-dev libxext-dev libxfixes-dev libxi-dev libxinerama-dev libxcursor-dev libxrandr-dev libxss-dev libxt-dev libxtst-dev libxv-dev libxxf86vm-dev \
+            libpulse-dev libasound2-dev libpipewire-0.3-dev
 
       - uses: ./.github/actions/setup
         with:
@@ -49,7 +52,7 @@ jobs:
         shell: bash
         env:
           BUILD_FLAGS: ${{ inputs.buildFlags || 'GITHUB_BUILD' }}
-        run: lime build linux -D $BUILD_FLAGS
+        run: haxelib run lime build linux -D $BUILD_FLAGS
 
       - uses: actions/upload-artifact@main
         with:

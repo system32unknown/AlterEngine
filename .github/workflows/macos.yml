@@ -37,7 +37,7 @@ jobs:
           - name: ARM64
             flag: -arm64
             ndll: MacArm64
-            run: arch -arm64
+            run: ''
           - name: Intel
             flag: -64
             ndll: Mac64
@@ -58,7 +58,7 @@ jobs:
         shell: bash
         env:
           BUILD_FLAGS: ${{ inputs.buildFlags || 'GITHUB_BUILD' }}
-        run: ${{ matrix.run }} lime build macos ${{ matrix.flag }} -D $BUILD_FLAGS
+        run: ${{ matrix.run }} haxelib run lime build macos ${{ matrix.flag }} -D $BUILD_FLAGS
 
       - name: Check binary architecture
         run: file export/release/macos/bin/*.app/Contents/MacOS/* | grep -q "${{ matrix.name == 'ARM64' && 'arm64' || 'x86_64' }}"

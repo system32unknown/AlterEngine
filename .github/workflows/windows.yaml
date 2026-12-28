@@ -45,7 +45,7 @@ jobs:
         shell: bash
         env:
           BUILD_FLAGS: ${{ inputs.buildFlags || 'GITHUB_BUILD' }}
-        run: lime build windows -D $BUILD_FLAGS
+        run: haxelib run lime build windows -D $BUILD_FLAGS
 
       - uses: actions/upload-artifact@main
         with:

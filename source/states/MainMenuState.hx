@@ -39,7 +39,7 @@ class MainMenuState extends MusicBeatState {
 		#if MODS_ALLOWED Mods.pushGlobalMods(); #end
 		Mods.loadTopMod();
 
-		#if DISCORD_ALLOWED DiscordClient.changePresence(); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence(); #end
 		persistentUpdate = persistentDraw = true;
 
 		var yScroll:Float = Math.max(0.25 - (.05 * (optionShit.length - 4)), .1);

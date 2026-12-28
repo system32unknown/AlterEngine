@@ -23,9 +23,7 @@ class AwardsState extends MusicBeatState {
 		Paths.clearStoredMemory();
 		Paths.clearUnusedMemory();
 
-		#if DISCORD_ALLOWED
-		DiscordClient.changePresence("Awards Menu");
-		#end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("Awards Menu"); #end
 
 		super.create();
 

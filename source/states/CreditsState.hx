@@ -87,7 +87,7 @@ class CreditsState extends MusicBeatState {
 	final offsetThing:Float = -75;
 
 	override function create() {
-		#if DISCORD_ALLOWED DiscordClient.changePresence("In the Credits"); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("In the Credits"); #end
 
 		sections = [for (title in titles) title];
 
@@ -269,7 +269,7 @@ class CreditSectionState extends MusicBeatState {
 	final offsetThing:Float = -75;
 
 	override function create() {
-		#if DISCORD_ALLOWED DiscordClient.changePresence("In the Credits"); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("In the Credits"); #end
 		prevModDir = Mods.currentModDirectory;
 		persistentUpdate = true;
 

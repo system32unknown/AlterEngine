@@ -1,5 +1,5 @@
 #if !macro
-#if DISCORD_ALLOWED
+#if FEATURE_DISCORD_RPC
 import backend.Discord;
 #end
 

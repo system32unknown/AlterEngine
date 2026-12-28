@@ -30,7 +30,7 @@ class OptionsState extends MusicBeatState {
 	var curPage:Int = 0;
 
 	override function create() {
-		#if DISCORD_ALLOWED DiscordClient.changePresence("Options Menu"); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("Options Menu"); #end
 
 		var bg:FlxSprite = new FlxSprite(Paths.image('menuDesat'));
 		bg.antialiasing = Settings.data.antialiasing;

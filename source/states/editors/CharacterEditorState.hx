@@ -919,7 +919,7 @@ class CharacterEditorState extends MusicBeatState implements PsychUIEventHandler
 	}
 
 	inline function updatePresence() {
-		#if DISCORD_ALLOWED DiscordClient.changePresence("Character Editor", 'Character: $_char'); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("Character Editor", 'Character: $_char'); #end
 	}
 
 	inline function reloadAnimList() {

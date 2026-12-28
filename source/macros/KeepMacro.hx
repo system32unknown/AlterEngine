@@ -41,7 +41,7 @@ class KeepMacro {
 			// FLIXEL
 			"flixel", "lime", "haxe", "openfl", "funkin.vis",
 			#if VIDEOS_ALLOWED "hxvlc", #end
-			#if (desktop && DISCORD_ALLOWED) "hxdiscord_rpc", #end
+			#if (desktop && FEATURE_DISCORD_RPC) "hxdiscord_rpc", #end
 			"hscript",
 			// OTHER LIBRARIES & STUFF
 			#if cpp "cpp", #end

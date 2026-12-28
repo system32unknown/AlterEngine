@@ -40,7 +40,7 @@ class NotesColorSubState extends MusicBeatSubstate {
 	public function new() {
 		super();
 
-		#if DISCORD_ALLOWED DiscordClient.changePresence("Note Colors Menu"); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("Note Colors Menu"); #end
 
 		onPixel = PlayState.isPixelStage;
 		var bg:FlxSprite = new FlxSprite(Paths.image('menuDesat'));

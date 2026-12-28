@@ -73,7 +73,7 @@ class FreeplayState extends MusicBeatState {
 		PlayState.isStoryMode = false;
 		WeekData.reloadWeekFiles();
 
-		#if DISCORD_ALLOWED DiscordClient.changePresence("In the Freeplay Menu", 'Section: $section'); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("In the Freeplay Menu", 'Section: $section'); #end
 
 		section = FreeplaySectionSubstate.daSection;
 		if (section == null || section == '') section = 'Vanilla';
@@ -498,7 +498,7 @@ class FreeplayState extends MusicBeatState {
 			stopMusicPlay = true;
 
 			destroyFreeplayVocals();
-			#if (MODS_ALLOWED && DISCORD_ALLOWED) DiscordClient.loadModRPC(); #end
+			#if (MODS_ALLOWED && FEATURE_DISCORD_RPC) DiscordClient.loadModRPC(); #end
 		} else if (FlxG.keys.justPressed.COMMA && !player.playingMusic) {
 			persistentUpdate = false;
 			openSubState(new FreeplaySectionSubstate());

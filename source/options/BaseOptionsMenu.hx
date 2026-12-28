@@ -28,7 +28,7 @@ class BaseOptionsMenu extends MusicBeatSubstate {
 		title ??= 'Options';
 		rpcTitle ??= 'Options Menu';
 		
-		#if DISCORD_ALLOWED DiscordClient.changePresence(rpcTitle); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence(rpcTitle); #end
 		
 		bg = new FlxSprite(Paths.image('menuDesat'));
 		bg.color = 0xFFea71fd;

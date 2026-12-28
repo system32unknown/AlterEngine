@@ -201,7 +201,7 @@ class DialogueEditorState extends MusicBeatState implements PsychUIEventHandler.
 		daText.y = DialogueBoxPsych.DEFAULT_TEXT_Y;
 		if (daText.length > 2) daText.y -= DialogueBoxPsych.LONG_TEXT_ADD;
 
-		#if DISCORD_ALLOWED
+		#if FEATURE_DISCORD_RPC
 		var rpcText:String = lineInputText.text; // Updating Discord Rich Presence
 		if (rpcText == null || rpcText.length < 1) rpcText = '(Empty)';
 		if (rpcText.length < 3) rpcText += '\t'; // Fixes a bug on RPC that triggers an error when the text is too short

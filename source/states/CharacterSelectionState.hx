@@ -69,7 +69,7 @@ class CharacterSelectionState extends MusicBeatState {
 	var currentSelectedCharacter:CharacterInSelect;
 
 	override function create() {
-		#if DISCORD_ALLOWED DiscordClient.changePresence('Selecting Character'); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence('Selecting Character'); #end
 
 		unlockedChrs = Settings.data.unlockedCharacters;
 		unlockedChrs ??= []; // avoid null crashes

@@ -149,7 +149,7 @@ class GameOverSubstate extends MusicBeatSubstate {
 	}
 
 	function exitToMenu() {
-		#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.resetClientID(); #end
 
 		FlxG.camera.visible = false;
 		FlxG.sound.music.stop();

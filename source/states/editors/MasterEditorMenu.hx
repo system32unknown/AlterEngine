@@ -21,7 +21,7 @@ class MasterEditorMenu extends MusicBeatState {
 
 	override function create() {
 		FlxG.camera.bgColor = FlxColor.BLACK;
-		#if DISCORD_ALLOWED DiscordClient.changePresence("Editors Main Menu"); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("Editors Main Menu"); #end
 
 		if (!Settings.data.disableGC && !MemoryUtil.isGcOn) {
 			MemoryUtil.enable();

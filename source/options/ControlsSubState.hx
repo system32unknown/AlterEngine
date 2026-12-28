@@ -51,7 +51,7 @@ class ControlsSubState extends MusicBeatSubstate {
 	public function new() {
 		super();
 
-		#if DISCORD_ALLOWED DiscordClient.changePresence("Controls Menu"); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("Controls Menu"); #end
 
 		options.push([true]);
 		options.push([true]);

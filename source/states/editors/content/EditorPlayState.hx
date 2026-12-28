@@ -147,7 +147,7 @@ class EditorPlayState extends MusicBeatSubstate {
 		FlxG.stage.addEventListener(KeyboardEvent.KEY_DOWN, onKeyPress);
 		FlxG.stage.addEventListener(KeyboardEvent.KEY_UP, onKeyRelease);
 
-		#if DISCORD_ALLOWED
+		#if FEATURE_DISCORD_RPC
 		DiscordClient.changePresence('Playtesting on Chart Editor', PlayState.SONG.song, true, songLength);
 		#end
 		updateScore();

@@ -45,7 +45,7 @@ class NoteOffsetState extends MusicBeatState {
 	var comboOffset:Array<Array<Int>> = Settings.data.comboOffset;
 
 	override function create() {
-		#if DISCORD_ALLOWED DiscordClient.changePresence('Adjusting Offsets and Combos'); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence('Adjusting Offsets and Combos'); #end
 
 		persistentUpdate = true;
 

@@ -1,5 +1,6 @@
 package backend;
 
+#if FEATURE_DISCORD_RPC
 import sys.thread.Thread;
 import hxdiscord_rpc.Discord;
 import hxdiscord_rpc.Types;
@@ -254,3 +255,4 @@ enum abstract NitroType(Int) to Int from Int {
 	var NITRO:Int = 2;
 	var NITRO_BASIC:Int = 3;
 }
+#end

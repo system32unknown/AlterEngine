@@ -253,7 +253,7 @@ class LoadingState extends MusicBeatState {
 	static function _startPool():Void {
 		#if MULTITHREADED_LOADING
 		// Due to the Main thread and Discord thread, we decrease it by 2.
-		var threadCount:Int = Std.int(Math.max(1, utils.system.PlatformUtil.getCPUThreadsCount() - #if DISCORD_ALLOWED 2 #else 1 #end));
+		var threadCount:Int = Std.int(Math.max(1, utils.system.PlatformUtil.getCPUThreadsCount() - #if FEATURE_DISCORD_RPC 2 #else 1 #end));
 		#else
 		var threadCount:Int = 1;
 		#end

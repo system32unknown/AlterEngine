@@ -40,7 +40,7 @@ class Init extends flixel.FlxState {
 			FlxG.cameras.useBufferLocking = true;
 			FlxG.inputs.resetOnStateSwitch = false;
 
-			#if DISCORD_ALLOWED DiscordClient.prepare(); #end
+			#if FEATURE_DISCORD_RPC DiscordClient.prepare(); #end
 			utils.plugins.EvacuateDebugPlugin.init();
 			FunkinCache.init();
 

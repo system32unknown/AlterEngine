@@ -33,7 +33,7 @@ class NoteSplashEditorState extends MusicBeatState {
 		FlxG.mouse.visible = true;
 		Controls.toggleVolumeKeys(false);
 
-		#if DISCORD_ALLOWED
+		#if FEATURE_DISCORD_RPC
 		DiscordClient.changePresence('Note Splash Editor');
 		#end
 

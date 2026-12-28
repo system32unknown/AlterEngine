@@ -92,7 +92,7 @@ class CrashHandler {
 		} catch (e:Dynamic) Sys.println('Error!\nCouldn\'t save the crash dump because:\n$e');
 
 		utils.system.NativeUtil.showMessageBox("Fatal Uncaught Exception", errMsg, MSG_ERROR);
-		#if DISCORD_ALLOWED DiscordClient.shutdown(); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.shutdown(); #end
 		System.exit(1);
 	}
 
@@ -103,7 +103,7 @@ class CrashHandler {
 		} catch (e:Dynamic) Sys.println('Error!\nCouldn\'t save the critial crash dump because:\n$e');
 
 		utils.system.NativeUtil.showMessageBox("Fatal Uncaught Exception", message, MSG_ERROR);
-		#if DISCORD_ALLOWED DiscordClient.shutdown(); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.shutdown(); #end
 		System.exit(1);
 	}
 

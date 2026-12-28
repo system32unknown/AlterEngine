@@ -278,7 +278,7 @@ class PauseSubState extends MusicBeatSubstate {
 					}
 					OptionsState.onPlayState = true;
 				case "Exit to menu":
-					#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
+					#if FEATURE_DISCORD_RPC DiscordClient.resetClientID(); #end
 					PlayState.deathCounter = 0;
 					PlayState.seenCutscene = false;
 					if (CharacterSelectionState.onPlayState) CharacterSelectionState.onPlayState = false;

@@ -195,7 +195,7 @@ class PlayState extends MusicBeatState {
 	public var girlfriendCameraOffset:Array<Float> = null;
 
 	var storyDifficultyText:String = "";
-	#if DISCORD_ALLOWED // Discord RPC variables
+	#if FEATURE_DISCORD_RPC // Discord RPC variables
 	var detailsText:String = "";
 	var detailsPausedText:String = "";
 	#end
@@ -266,7 +266,7 @@ class PlayState extends MusicBeatState {
 		Conductor.bpm = SONG.bpm;
 
 		storyDifficultyText = Difficulty.getString();
-		#if DISCORD_ALLOWED
+		#if FEATURE_DISCORD_RPC
 		if (isStoryMode) detailsText = 'Story Mode: ${WeekData.getCurrentWeek().weekName}';
 		else detailsText = "Freeplay";
 		detailsPausedText = 'Paused - $detailsText';
@@ -918,7 +918,7 @@ class PlayState extends MusicBeatState {
 		FlxTween.tween(timeBar, {alpha: 1}, .5 * playbackRate, {ease: FlxEase.circOut});
 		FlxTween.tween(timeTxt, {alpha: 1}, .5 * playbackRate, {ease: FlxEase.circOut});
 
-		#if DISCORD_ALLOWED if (autoUpdateRPC) DiscordClient.changePresence(detailsText, '${SONG.song} ($storyDifficultyText)', true, songLength / playbackRate); #end
+		#if FEATURE_DISCORD_RPC if (autoUpdateRPC) DiscordClient.changePresence(detailsText, '${SONG.song} ($storyDifficultyText)', true, songLength / playbackRate); #end
 		setOnHScript('songLength', songLength);
 		callOnHScript('onSongStart');
 		inStarting = false;
@@ -1146,7 +1146,7 @@ class PlayState extends MusicBeatState {
 	override public function onFocus():Void {
 		callOnHScript('onFocus');
 		super.onFocus();
-		#if DISCORD_ALLOWED if (!paused && health > 0) resetRPC(Conductor.songPosition > 0.0); #end
+		#if FEATURE_DISCORD_RPC if (!paused && health > 0) resetRPC(Conductor.songPosition > 0.0); #end
 		callOnHScript('onFocusPost');
 	}
 
@@ -1154,14 +1154,14 @@ class PlayState extends MusicBeatState {
 		callOnHScript('onFocusLost');
 		super.onFocusLost();
 		if (!paused && Settings.data.autoPausePlayState && !tryPause()) {
-			#if DISCORD_ALLOWED if (health > 0 && autoUpdateRPC) DiscordClient.changePresence(detailsPausedText, SONG.song + " (" + storyDifficultyText + ")"); #end
+			#if FEATURE_DISCORD_RPC if (health > 0 && autoUpdateRPC) DiscordClient.changePresence(detailsPausedText, SONG.song + " (" + storyDifficultyText + ")"); #end
 		}
 		callOnHScript('onFocusLostPost');
 	}
 
 	public var autoUpdateRPC:Bool = true; // performance setting for custom RPC things
 	function resetRPC(?showTime:Bool = false):Void {
-		#if DISCORD_ALLOWED
+		#if FEATURE_DISCORD_RPC
 		if (!autoUpdateRPC) return;
 		if (showTime) DiscordClient.changePresence(detailsText, '${SONG.song} ($storyDifficultyText)', true, (songLength - Conductor.songPosition - Settings.data.noteOffset) / playbackRate);
 		else DiscordClient.changePresence(detailsText, '${SONG.song} ($storyDifficultyText)');
@@ -1323,7 +1323,7 @@ class PlayState extends MusicBeatState {
 			note.resetAnim = 0;
 		}
 		openSubState(new PauseSubState());
-		#if DISCORD_ALLOWED if (autoUpdateRPC) DiscordClient.changePresence(detailsPausedText, '${SONG.song} ($storyDifficultyText)'); #end
+		#if FEATURE_DISCORD_RPC if (autoUpdateRPC) DiscordClient.changePresence(detailsPausedText, '${SONG.song} ($storyDifficultyText)'); #end
 	}
 
 	function openChartEditor():Void {
@@ -1334,7 +1334,7 @@ class PlayState extends MusicBeatState {
 		paused = true;
 		FlxG.sound.music?.stop(); vocals?.pause();
 
-		#if DISCORD_ALLOWED
+		#if FEATURE_DISCORD_RPC
 		DiscordClient.changePresence("Chart Editor", null, true);
 		DiscordClient.resetClientID();
 		#end
@@ -1349,7 +1349,7 @@ class PlayState extends MusicBeatState {
 		FlxG.sound.music?.stop();
 		vocals?.pause();
 
-		#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.resetClientID(); #end
 		FlxG.switchState(() -> new CharacterEditorState(SONG.player2));
 	}
 
@@ -1383,7 +1383,7 @@ class PlayState extends MusicBeatState {
 					openSubState(new GameOverSubstate());
 				}
 
-				#if DISCORD_ALLOWED if (autoUpdateRPC) DiscordClient.changePresence('Game Over - $detailsText', '${SONG.song} ($storyDifficultyText)'); #end
+				#if FEATURE_DISCORD_RPC if (autoUpdateRPC) DiscordClient.changePresence('Game Over - $detailsText', '${SONG.song} ($storyDifficultyText)'); #end
 				return isDead = true;
 			}
 		}
@@ -1702,7 +1702,7 @@ class PlayState extends MusicBeatState {
 				if (storyPlaylist.length <= 0) {
 					Mods.loadTopMod();
 					FlxG.sound.playMusic(Paths.music('freakyMenu'));
-					#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
+					#if FEATURE_DISCORD_RPC DiscordClient.resetClientID(); #end
 
 					canResync = false;
 					FlxG.switchState(() -> new StoryMenuState());
@@ -1730,7 +1730,7 @@ class PlayState extends MusicBeatState {
 				}
 			} else {
 				Mods.loadTopMod();
-				#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
+				#if FEATURE_DISCORD_RPC DiscordClient.resetClientID(); #end
 				canResync = false;
 				FlxG.switchState(() -> new FreeplayState());
 				FlxG.sound.playMusic(Paths.music('freakyMenu'));

@@ -297,7 +297,7 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 		}
 		recalculateStuffPosition();
 
-		#if DISCORD_ALLOWED
+		#if FEATURE_DISCORD_RPC
 		DiscordClient.changePresence("Week Editor", 'Editing: $weekFileName');
 		#end
 	}

@@ -48,7 +48,7 @@ class ModsMenuState extends MusicBeatState {
 		modsList = Mods.parseList();
 		Mods.loadTopMod();
 
-		#if DISCORD_ALLOWED DiscordClient.changePresence("In the Mod Menus"); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("In the Mod Menus"); #end
 
 		bg = new FlxSprite(Paths.image('menuDesat'));
 		bg.color = 0xFF665AFF;

@@ -57,7 +57,7 @@ class StageEditorState extends MusicBeatState implements PsychUIEventHandler.Psy
 		camHUD.bgColor.alpha = 0;
 		FlxG.cameras.add(camHUD, false);
 
-		#if DISCORD_ALLOWED
+		#if FEATURE_DISCORD_RPC
 		DiscordClient.changePresence('Stage Editor', 'Stage: ' + lastLoadedStage);
 		#end
 
@@ -968,7 +968,7 @@ class StageEditorState extends MusicBeatState implements PsychUIEventHandler.Psy
 	function addStageTab() {
 		var tab_group:FlxSpriteGroup = UI_stagebox.getTab('Stage').menu;
 		var reloadStage:PsychUIButton = new PsychUIButton(140, 10, 'Reload', () -> {
-			#if DISCORD_ALLOWED
+			#if FEATURE_DISCORD_RPC
 			DiscordClient.changePresence('Stage Editor', 'Stage: ' + lastLoadedStage);
 			#end
 
@@ -980,7 +980,7 @@ class StageEditorState extends MusicBeatState implements PsychUIEventHandler.Psy
 		});
 
 		var dummyStage:PsychUIButton = new PsychUIButton(140, 40, 'Load Template', () -> {
-			#if DISCORD_ALLOWED DiscordClient.changePresence('Stage Editor', 'New Stage'); #end
+			#if FEATURE_DISCORD_RPC DiscordClient.changePresence('Stage Editor', 'New Stage'); #end
 
 			stageJson = StageData.dummy();
 			updateStageDataUI();
@@ -995,7 +995,7 @@ class StageEditorState extends MusicBeatState implements PsychUIEventHandler.Psy
 			if (#if MODS_ALLOWED FileSystem #else openfl.utils.Assets #end.exists(path)) {
 				stageJson = StageData.getStageFile(selected);
 				lastLoadedStage = selected;
-				#if DISCORD_ALLOWED DiscordClient.changePresence('Stage Editor', 'Stage: ' + lastLoadedStage); #end
+				#if FEATURE_DISCORD_RPC DiscordClient.changePresence('Stage Editor', 'Stage: ' + lastLoadedStage); #end
 				updateStageDataUI();
 				updateSpriteList();
 				reloadCharacters();

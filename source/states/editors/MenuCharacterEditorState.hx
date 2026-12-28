@@ -25,7 +25,7 @@ class MenuCharacterEditorState extends MusicBeatState implements PsychUIEventHan
 			flipX: false,
 			antialiasing: true
 		};
-		#if DISCORD_ALLOWED DiscordClient.changePresence("Menu Character Editor", 'Editing: ${characterFile.image}'); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("Menu Character Editor", 'Editing: ${characterFile.image}'); #end
 
 		grpWeekCharacters = new FlxTypedGroup<MenuCharacter>();
 		for (char in 0...3) {
@@ -154,7 +154,7 @@ class MenuCharacterEditorState extends MusicBeatState implements PsychUIEventHan
 
 		updateOffset();
 
-		#if DISCORD_ALLOWED DiscordClient.changePresence("Menu Character Editor", "Editing: " + characterFile.image); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("Menu Character Editor", "Editing: " + characterFile.image); #end
 	}
 
 	public function UIEvent(id:String, sender:Dynamic) {

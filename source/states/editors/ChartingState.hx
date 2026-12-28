@@ -1489,7 +1489,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 			} catch (e:Dynamic) {}
 		}
 
-		#if DISCORD_ALLOWED
+		#if FEATURE_DISCORD_RPC
 		DiscordClient.changePresence('Chart Editor', 'Song: ' + PlayState.SONG.song);
 		#end
 

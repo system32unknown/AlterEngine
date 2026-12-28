@@ -37,7 +37,7 @@ class StoryMenuState extends MusicBeatState {
 		persistentUpdate = persistentDraw = true;
 		PlayState.isStoryMode = true;
 		WeekData.reloadWeekFiles(true);
-		#if DISCORD_ALLOWED DiscordClient.changePresence("In the Story Menu"); #end
+		#if FEATURE_DISCORD_RPC DiscordClient.changePresence("In the Story Menu"); #end
 
 		if (WeekData.weeksList.length < 1) {
 			MusicBeatState.skipNextTransIn = true;
@@ -235,7 +235,7 @@ class StoryMenuState extends MusicBeatState {
 				FreeplayState.destroyFreeplayVocals();
 			});
 
-			#if (MODS_ALLOWED && DISCORD_ALLOWED) DiscordClient.loadModRPC(); #end
+			#if (MODS_ALLOWED && FEATURE_DISCORD_RPC) DiscordClient.loadModRPC(); #end
 		} else FlxG.sound.play(Paths.sound('cancelMenu'), .7);
 	}
 

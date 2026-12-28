@@ -44,7 +44,7 @@ jobs:
             run: arch -x86_64
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@main
         with:
           fetch-depth: 0
 
@@ -66,7 +66,7 @@ jobs:
       - name: Tar files
         run: tar -zcvf AlterEngine.tar.gz -C export/release/macos/bin .
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@main
         with:
           name: Alter Engine (${{ matrix.name }})
           path: AlterEngine.tar.gz

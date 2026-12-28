@@ -349,14 +349,6 @@ class Project extends HXProject {
 			setHaxedef("HSCRIPT_ABSTRACT_SUPPORT");
 		}
 
-		if (GITHUB_BUILD.isDisabled(this)) {
-			// HXCPP caching, which you can carry across projects
-			if (!isWindows()) setHaxedef("HXCPP_COMPILE_CACHE", "~/.hxcpp_cache");
-			else setHaxedef("HXCPP_COMPILE_CACHE", "C:/.hxcpp_cache");
-
-			setHaxedef("HXCPP_CACHE_MB", "4000");
-		}
-
 		if (FEATURE_DEBUG_FUNCTIONS.isDisabled(this)) {
 			setHaxedef("no-deprecation-warnings");
 			setHaxedef("FLX_NO_DEBUG"); // If we aren't using the Flixel debugger, strip it out.
@@ -433,14 +425,14 @@ class Project extends HXProject {
 		addHaxelib('flixel-animate'); // Texture atlas rendering
 
 		addHaxelib('json2object'); // JSON parsing
-
+		
 		addHaxelib('parallaxlt'); // ParallaxSprites
 		addHaxelib('tjson');
-
+		
+		if (HSCRIPT_ALLOWED.isEnabled(this)) addHaxelib('hscript-improved'); // Scripting
 		addHaxelib('thx.core'); // General utility library, "the lodash of Haxe"
 		addHaxelib('thx.semver'); // Version string handling
 
-		if (HSCRIPT_ALLOWED.isEnabled(this)) addHaxelib('hscript-improved'); // Scripting
 
 		if (isDebug() && isCPP()) addHaxelib('hxcpp-debug-server'); // VSCode debug support
 

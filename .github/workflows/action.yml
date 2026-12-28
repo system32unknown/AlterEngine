@@ -1,0 +1,84 @@
+name: Setup build environment
+description: Haxe, haxelibs, build caches and the pinned Lime
+inputs:
+  target:
+    description: linux, macos or windows
+    required: true
+  arch-flag:
+    description: Extra flag for "lime rebuild" (e.g. -arm64)
+    default: ''
+  ndll-dir:
+    description: Folder Lime writes lime.ndll to
+    required: true
+  haxelib-path:
+    description: Global haxelib repository
+    default: ~/haxelib
+
+runs:
+  using: composite
+  steps:
+    - uses: krdlab/setup-haxe@v2
+      with:
+        haxe-version: ${{ env.HAXE_VERSION }}
+
+    # Unique key per run so the cache is always refreshed; restore-keys picks the newest.
+    # GitHub evicts old entries automatically.
+    - name: Cache libs and build output
+      uses: actions/cache@v6
+      with:
+        path: |
+          .haxelib/
+          .hxcpp_cache/
+          export/release/${{ inputs.target }}/haxe/
+          export/release/${{ inputs.target }}/obj/
+        key: build-${{ inputs.target }}-${{ inputs.ndll-dir }}-${{ env.HAXE_VERSION }}-${{ hashFiles('.hxpkg') }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: |
+          build-${{ inputs.target }}-${{ inputs.ndll-dir }}-${{ env.HAXE_VERSION }}-${{ hashFiles('.hxpkg') }}-
+          build-${{ inputs.target }}-${{ inputs.ndll-dir }}-${{ env.HAXE_VERSION }}-
+
+    - name: Restore Lime
+      id: lime
+      uses: actions/cache/restore@v6
+      with:
+        path: .lime/
+        key: lime-${{ inputs.target }}-${{ inputs.ndll-dir }}-${{ env.HAXE_VERSION }}-${{ env.LIME_HASH }}-${{ hashFiles('.github/actions/setup/action.yml') }}
+
+    - name: Install libs
+      shell: bash
+      run: |
+        haxelib setup ${{ inputs.haxelib-path }}
+        haxelib install hxpkg --quiet
+        haxelib run hxpkg install
+        rm -rf .haxelib/lime
+
+    - name: Clone Lime
+      if: steps.lime.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        rm -rf .lime
+        git clone https://github.com/FunkinCrew/lime .lime
+        git -C .lime checkout "$LIME_HASH"
+        git -C .lime submodule update --init --recursive --force
+
+    - name: Register Lime
+      shell: bash
+      run: haxelib dev lime .lime
+
+    - name: Rebuild Lime
+      if: steps.lime.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        haxelib run lime rebuild cpp -release ${{ inputs.arch-flag }}
+        if [ ! -f ".lime/ndll/${{ inputs.ndll-dir }}/lime.ndll" ]; then
+          echo "::error::Missing Lime ndll"
+          exit 1
+        fi
+        rm -rf .lime/project/obj
+
+    # Saved right away, so a failed game compile doesn't throw away the Lime build.
+    - name: Save Lime
+      if: steps.lime.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: .lime/
+        key: ${{ steps.lime.outputs.cache-primary-key }}

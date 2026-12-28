@@ -20,7 +20,7 @@ import hxgamemode.GamemodeClient;
 #end
 
 class Main extends Sprite {
-	public static var engineVer:SemanticVersion;
+	public static var engineVer:utils.SemanticVersion;
 
 	public static var noTerminalColor:Bool = false;
 	public static var verbose:Bool = false;

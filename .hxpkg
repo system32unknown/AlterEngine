@@ -12,8 +12,7 @@
 			},
 			{
 				"name": "flixel",
-				"link": "https://github.com/FunkinCrew/flixel",
-				"branch": "85273538e0c9e9273d7830c232d62e78be8d7439"
+				"link": "https://github.com/FunkinCrew/flixel"
 			},
 			{
 				"name": "flixel-addons",
@@ -49,13 +48,11 @@
 			},
 			{
 				"name": "funkin.vis",
-				"link": "https://github.com/FunkinCrew/funkVis",
-				"branch": "02bada154b474c2554709b9d12aef0cbf0da3ec9"
+				"link": "https://github.com/FunkinCrew/funkVis"
 			},
 			{
 				"name": "grig.audio",
-				"link": "https://github.com/FunkinCrew/grig.audio",
-				"branch": "6409f3c6d1b4c52176813d3ede86c0d34e8af2c1"
+				"link": "https://github.com/FunkinCrew/grig.audio"
 			},
 			{
 				"name": "thx.core",

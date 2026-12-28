@@ -13,17 +13,16 @@ import haxe.macro.Context;
 class KeepMacro {
 	public static function keep():Void {
 		final excludes:Array<String> = [
-			"flixel.addons.editors.spine",
-			"flixel.addons.nape",
-			"flixel.system.macros",
+			"flixel.addons.editors.spine.*",
+			"flixel.addons.nape.*",
+			"flixel.system.macros.*",
+			"flixel.addons.tile.FlxRayCastTilemap",
 
 			"haxe.macro",
 			#if (js || hxcpp) "haxe.atomic.AtomicObject", #end
 
-			"lime._internal.backend.air",
-			"lime._internal.backend.html5",
-			"lime._internal.backend.kha",
-			"lime.tools",
+			"lime._internal.*",
+			"lime.tools.*",
 		];
 
 		final compathx4:Array<String> = [

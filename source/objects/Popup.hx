@@ -57,11 +57,11 @@ class Popup extends FlxSprite {
 		switch (popUptype) {
 			case NUMBER:
 				x = placement + (43 * index) - 50 + comboOffset[1][0] + (0 - (comboDigit + Std.int((comboDigit - 1) / 3) / 2 - 3)) * 22;
-				gameCenter(Y).y += 20 - comboOffset[1][1];
+				screenCenter(Y).y += 20 - comboOffset[1][1];
 				setGraphicSize(Std.int(width * (isPixel ? zoom : .5)));
 			case RATING:
 				x = placement - 40 + comboOffset[0][0];
-				gameCenter(Y).y -= 60 + comboOffset[0][1];
+				screenCenter(Y).y -= 60 + comboOffset[0][1];
 				setGraphicSize(Std.int(width * (isPixel ? (.85 * zoom) : .7)));
 			case CUSTOM(popX, popY, size):
 				setPosition(popX, popY);

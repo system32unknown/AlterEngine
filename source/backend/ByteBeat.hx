@@ -3,6 +3,8 @@ package backend;
 import haxe.io.Bytes;
 import haxe.io.BytesOutput;
 
+import openfl.media.Sound;
+
 import flixel.util.FlxStringUtil;
 
 /**
@@ -115,7 +117,9 @@ final class ByteBeat {
 	 */
 	public function buildSoundFromBytes(input:Null<Bytes>):Null<FlxSound> {
 		if (input == null) return null;
-		return new FlxSound().load(openfl.utils.ByteArray.fromBytes(input));
+		var tmpSound:Sound = new Sound();
+		tmpSound.loadCompressedDataFromByteArray(openfl.utils.ByteArray.fromBytes(input));
+		return new FlxSound().loadEmbedded(tmpSound);
 	}
 
 	/**

@@ -12,7 +12,7 @@ class LanguageSubState extends FlxSubState {
 		var bg:FlxSprite = new FlxSprite(Paths.image('menuDesat'));
 		bg.color = 0xFFea71fd;
 		bg.antialiasing = Settings.data.antialiasing;
-		bg.gameCenter();
+		bg.screenCenter();
 		add(bg);
 		add(grpLanguages);
 
@@ -63,9 +63,9 @@ class LanguageSubState extends FlxSubState {
 			text.distancePerItem.y = 100;
 			if (languages.length < 7) {
 				text.changeY = false;
-				text.gameCenter(Y).y += (100 * (num - (languages.length / 2))) + 45;
+				text.screenCenter(Y).y += (100 * (num - (languages.length / 2))) + 45;
 			}
-			text.gameCenter(X);
+			text.screenCenter(X);
 			grpLanguages.add(text);
 		}
 		changeSelected();

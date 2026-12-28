@@ -50,7 +50,7 @@ class PauseSubState extends MusicBeatSubstate {
 		pauseMusic = new FlxSound();
 		try {
 			var pauseSong:String = getPauseSong();
-			if (pauseSong != null) pauseMusic.load(Paths.music(pauseSong)).setup(1.0, true, true);
+			if (pauseSong != null) pauseMusic.loadEmbedded(Paths.music(pauseSong), true, true);
 		} catch (e:Dynamic) Logs.error('ERROR PAUSE MUSIC ON LOAD: $e');
 		pauseMusic.volume = 0;
 		pauseMusic.play(false, FlxG.random.int(0, Std.int(pauseMusic.length / 2)));
@@ -63,19 +63,9 @@ class PauseSubState extends MusicBeatSubstate {
 
 		var infoTexts:Array<FlxText> = [];
 		var infoData:Array<Dynamic> = [
-			{
-				text: PlayState.SONG.song,
-				y: 15,
-				startDelay: .3
-			}, {
-				text: Language.getPhrase("pause_difficulty", "Difficulty: {1}", [StringUtil.capitalize(Difficulty.getString())]),
-				y: 47,
-				startDelay: .5
-			}, {
-				text: Language.getPhrase("fails", "Fails: {1}", [PlayState.deathCounter]),
-				y: 79,
-				startDelay: .7
-			}
+			{text: PlayState.SONG.song, y: 15, startDelay: .3},
+			{text: Language.getPhrase("pause_difficulty", "Difficulty: {1}", [StringUtil.capitalize(Difficulty.getString())]), y: 47, startDelay: .5},
+			{text: Language.getPhrase("fails", "Fails: {1}", [PlayState.deathCounter]), y: 79, startDelay: .7}
 		];
 
 		for (entry in infoData) {
@@ -215,7 +205,7 @@ class PauseSubState extends MusicBeatSubstate {
 					if (errorStr.startsWith('[lime.utils.Assets] ERROR:')) errorStr = 'Missing file: ' + errorStr.substring(errorStr.indexOf(songLowercase), errorStr.length - 1); // Missing chart
 					else errorStr += '\n\n' + e.stack;
 					missingText.text = 'ERROR WHILE LOADING CHART:\n$errorStr';
-					missingText.gameCenter(Y);
+					missingText.screenCenter(Y);
 					missingText.visible = missingTextBG.visible = true;
 					FlxG.sound.play(Paths.sound('cancelMenu'));
 					return;

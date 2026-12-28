@@ -40,7 +40,7 @@ class AwardsState extends MusicBeatState {
 		menuBG.antialiasing = Settings.data.antialiasing;
 		menuBG.setGraphicSize(Std.int(menuBG.width * 1.1));
 		menuBG.updateHitbox();
-		menuBG.gameCenter();
+		menuBG.screenCenter();
 		menuBG.scrollFactor.set();
 		menuBG.color = 0xFF9271FD;
 		add(menuBG);
@@ -69,7 +69,7 @@ class AwardsState extends MusicBeatState {
 
 			var spr:FlxSprite = new FlxSprite(0, Math.floor(grpAwards.members.length / MAX_PER_ROW) * 180, graphic);
 			spr.scrollFactor.x = 0;
-			spr.gameCenter(X).x += 180 * ((grpAwards.members.length % MAX_PER_ROW) - MAX_PER_ROW / 2) + spr.width / 2 + 15;
+			spr.screenCenter(X).x += 180 * ((grpAwards.members.length % MAX_PER_ROW) - MAX_PER_ROW / 2) + spr.width / 2 + 15;
 			spr.antialiasing = antialiasing;
 			spr.ID = grpAwards.members.length;
 			grpAwards.add(spr);
@@ -82,7 +82,7 @@ class AwardsState extends MusicBeatState {
 		awardBox.updateHitbox();
 		awardBox.alpha = .6;
 		awardBox.scrollFactor.x = 0;
-		awardBox.gameCenter(X);
+		awardBox.screenCenter(X);
 		add(awardBox);
 		add(grpAwards);
 
@@ -100,7 +100,7 @@ class AwardsState extends MusicBeatState {
 		descText.scrollFactor.set();
 
 		add(progressBar = new Bar(0, descText.y + 52));
-		progressBar.gameCenter(X);
+		progressBar.screenCenter(X);
 		progressBar.scrollFactor.set();
 		progressBar.active = false;
 
@@ -217,7 +217,7 @@ class ResetAwardSubstate extends MusicBeatSubstate {
 		FlxTween.tween(bg, {alpha: 0.6}, 0.4, {ease: FlxEase.quartInOut});
 
 		var text:Alphabet = new Alphabet(0, 180, Language.getPhrase('reset_award', 'Reset Award:'));
-		text.gameCenter(X);
+		text.screenCenter(X);
 		text.scrollFactor.set();
 		add(text);
 
@@ -229,13 +229,13 @@ class ResetAwardSubstate extends MusicBeatSubstate {
 		add(text);
 
 		yesText = new Alphabet(0, text.y + 120, Language.getPhrase('yes'));
-		yesText.gameCenter(X).x -= 200;
+		yesText.screenCenter(X).x -= 200;
 		yesText.scrollFactor.set();
 		yesText.color = FlxColor.RED;
 		add(yesText);
 
 		noText = new Alphabet(0, text.y + 120, Language.getPhrase('no'));
-		noText.gameCenter(X).x += 200;
+		noText.screenCenter(X).x += 200;
 		noText.scrollFactor.set();
 		add(noText);
 		updateOptions();

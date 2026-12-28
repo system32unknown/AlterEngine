@@ -34,6 +34,7 @@ class Paths {
 			destroyGraphic(asset); // get rid of the graphic
 			currentTrackedAssets.remove(key); // and remove the key from local cache map
 		}
+
 		if (Settings.data.disableGC) {
 			MemoryUtil.enable();
 			MemoryUtil.collect(true);
@@ -120,7 +121,14 @@ class Paths {
 			var levelPath:String = getFolderPath(file, currentLevel);
 			if (NativeFileSystem.exists(levelPath)) return levelPath;
 		}
+
+		#if sys
+		var shared:String = getSharedPath(file);
+		if (!FileSystem.exists(shared) && FileSystem.exists('assets/$file')) return 'assets/$file';
+		return shared;
+		#else
 		return getSharedPath(file);
+		#end
 	}
 
 	inline public static function getFolderPath(file:String, folder = "shared"):String
@@ -156,8 +164,11 @@ class Paths {
 
 	inline public static function inst(song:String, ?modsAllowed:Bool = true):Sound
 		return returnSound('${formatToSongPath(song)}/Inst', 'songs', modsAllowed);
-	inline public static function voices(song:String, ?modsAllowed:Bool = true):Sound
-		return returnSound('${formatToSongPath(song)}/Voices', 'songs', modsAllowed, false);
+	inline static public function voices(song:String, postfix:String = null, ?modsAllowed:Bool = true):Sound {
+		var songKey:String = '${formatToSongPath(song)}/Voices';
+		if (postfix != null) songKey += '-' + postfix;
+		return returnSound(songKey, 'songs', modsAllowed, false);
+	}
 
 	inline public static function soundRandom(key:String, min:Int, max:Int, ?modsAllowed:Bool = true):Sound
 		return sound(key + FlxG.random.int(min, max), modsAllowed);

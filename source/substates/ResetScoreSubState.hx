@@ -35,13 +35,13 @@ class ResetScoreSubState extends FlxSubState {
 
 		var tooLong:Float = (name.length > 18) ? .8 : 1; // Fucking Winter Horrorland
 		var text:Alphabet = new Alphabet(0, 180, Language.getPhrase('reset_score', 'Reset the score of'));
-		text.gameCenter(X);
+		text.screenCenter(X);
 		alphabetArray.push(text);
 		text.alpha = 0;
 		add(text);
 		var text:Alphabet = new Alphabet(0, text.y + 90, name);
 		text.scaleX = tooLong;
-		text.gameCenter(X);
+		text.screenCenter(X);
 		if (week == -1) text.x += 60 * tooLong;
 		alphabetArray.push(text);
 		text.alpha = 0;
@@ -56,12 +56,12 @@ class ResetScoreSubState extends FlxSubState {
 		}
 
 		yesText = new Alphabet(0, text.y + 150, Language.getPhrase('Yes'));
-		yesText.gameCenter(X).x -= 200;
+		yesText.screenCenter(X).x -= 200;
 		yesText.scrollFactor.set();
 		yesText.color = FlxColor.RED;
 		add(yesText);
 		noText = new Alphabet(0, text.y + 150, Language.getPhrase('No'));
-		noText.gameCenter(X).x += 200;
+		noText.screenCenter(X).x += 200;
 		noText.scrollFactor.set();
 		add(noText);
 

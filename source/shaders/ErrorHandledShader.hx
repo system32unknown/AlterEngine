@@ -14,16 +14,6 @@ class ErrorHandledShader extends flixel.system.FlxAssets.FlxShader implements IE
 		super();
 	}
 
-	override function __createGLProgram(vertexSource:String, fragmentSource:String):GLProgram {
-		try {
-			final res:GLProgram = super.__createGLProgram(vertexSource, fragmentSource);
-			return res;
-		} catch (error:Exception) {
-			ErrorHandledShader.crashSave(this.shaderName, error, onError);
-			return null;
-		}
-	}
-
 	public static function crashSave(shaderName:String, error:Dynamic, onError:Dynamic) { // prevent the app from dying immediately
 		if (shaderName == null) shaderName = 'unnamed';
 		var alertTitle:String = 'Error on Shader: "$shaderName"';
@@ -52,16 +42,6 @@ class ErrorHandledRuntimeShader extends flixel.addons.display.FlxRuntimeShader i
 	public function new(?shaderName:String, ?fragmentSource:String, ?vertexSource:String) {
 		this.shaderName = shaderName;
 		super(fragmentSource, vertexSource);
-	}
-
-	override function __createGLProgram(vertexSource:String, fragmentSource:String):GLProgram {
-		try {
-			final res:GLProgram = super.__createGLProgram(vertexSource, fragmentSource);
-			return res;
-		} catch (error:Exception) {
-			ErrorHandledShader.crashSave(this.shaderName, error, onError);
-			return null;
-		}
 	}
 }
 

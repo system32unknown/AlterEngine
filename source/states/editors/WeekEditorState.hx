@@ -105,15 +105,15 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 		add(UI_box);
 
 		var loadWeekButton:PsychUIButton = new PsychUIButton(0, 650, "Load Week", () -> loadWeek());
-		loadWeekButton.gameCenter(X).x -= 120;
+		loadWeekButton.screenCenter(X).x -= 120;
 		add(loadWeekButton);
 
 		var freeplayButton:PsychUIButton = new PsychUIButton(0, 650, "Freeplay", () -> FlxG.switchState(() -> new WeekEditorFreeplayState(weekFile)));
-		freeplayButton.gameCenter(X);
+		freeplayButton.screenCenter(X);
 		add(freeplayButton);
 
 		var saveWeekButton:PsychUIButton = new PsychUIButton(0, 650, "Save Week", () -> saveWeek(weekFile));
-		saveWeekButton.gameCenter(X).x += 120;
+		saveWeekButton.screenCenter(X).x += 120;
 		add(saveWeekButton);
 	}
 
@@ -256,7 +256,7 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 		txtTracklist.text = tracks;
 
 		txtTracklist.text = txtTracklist.text.toUpperCase();
-		txtTracklist.gameCenter(X).x -= FlxG.width * .35;
+		txtTracklist.screenCenter(X).x -= FlxG.width * .35;
 		
 		txtWeekTitle.text = weekFile.storyName.toUpperCase();
 		txtWeekTitle.x = FlxG.width - (txtWeekTitle.width + 10);
@@ -381,7 +381,7 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 	}
 
 	function recalculateStuffPosition() {
-		weekThing.gameCenter(X);
+		weekThing.screenCenter(X);
 		lock.x = weekThing.width + 10 + weekThing.x;
 	}
 
@@ -547,15 +547,15 @@ class WeekEditorFreeplayState extends MusicBeatState implements PsychUIEventHand
 		add(blackBlack);
 
 		var loadWeekButton:PsychUIButton = new PsychUIButton(0, 685, "Load Week", () -> WeekEditorState.loadWeek());
-		loadWeekButton.gameCenter(X).x -= 120;
+		loadWeekButton.screenCenter(X).x -= 120;
 		add(loadWeekButton);
 		
 		var storyModeButton:PsychUIButton = new PsychUIButton(0, 685, "Story Mode", () -> FlxG.switchState(() -> new WeekEditorState(weekFile)));
-		storyModeButton.gameCenter(X);
+		storyModeButton.screenCenter(X);
 		add(storyModeButton);
 	
 		var saveWeekButton:PsychUIButton = new PsychUIButton(0, 685, "Save Week", () -> WeekEditorState.saveWeek(weekFile));
-		saveWeekButton.gameCenter(X).x += 120;
+		saveWeekButton.screenCenter(X).x += 120;
 		add(saveWeekButton);
 	}
 	
@@ -580,11 +580,11 @@ class WeekEditorFreeplayState extends MusicBeatState implements PsychUIEventHand
 		bgColorStepperG = new PsychUINumericStepper(80, 40, 20, 255, 0, 255);
 		bgColorStepperB = new PsychUINumericStepper(150, 40, 20, 255, 0, 255);
 
-		var copyColor:PsychUIButton = new PsychUIButton(10, bgColorStepperR.y + 25, "Copy Color", () -> Clipboard.text = bg.color.red + ',' + bg.color.green + ',' + bg.color.blue);
+		var copyColor:PsychUIButton = new PsychUIButton(10, bgColorStepperR.y + 25, "Copy Color", () -> Clipboard.setText(bg.color.red + ',' + bg.color.green + ',' + bg.color.blue));
 		var pasteColor:PsychUIButton = new PsychUIButton(140, copyColor.y, "Paste Color", () -> {
-			if (Clipboard.text != null) {
+			if (Clipboard.hasText()) {
 				var leColor:Array<Int> = [];
-				var splitted:Array<String> = Clipboard.text.trim().split(',');
+				var splitted:Array<String> = Clipboard.getText().trim().split(',');
 				for (i in 0...splitted.length) {
 					var toPush:Int = Std.parseInt(splitted[i]);
 					if (!Math.isNaN(toPush)) {

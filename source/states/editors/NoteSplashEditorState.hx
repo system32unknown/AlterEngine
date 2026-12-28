@@ -72,7 +72,7 @@ class NoteSplashEditorState extends MusicBeatState {
 		for (i in 0...4) {
 			var babyArrow:StrumNote = new StrumNote(-273, 50, i % 4, 1);
 			babyArrow.playerPosition();
-			babyArrow.gameCenter(Y);
+			babyArrow.screenCenter(Y);
 			babyArrow.ID = i;
 			strums.add(babyArrow);
 		}
@@ -855,7 +855,7 @@ class NoteSplashEditorHelpSubState extends FlxSubState {
 			helpText.borderColor = FlxColor.BLACK;
 			helpText.scrollFactor.set();
 			helpText.borderSize = 1;
-			helpText.gameCenter();
+			helpText.screenCenter();
 			add(helpText);
 			helpText.y += ((i - str.length / 2) * 32) + 16;
 			helpTexts.add(helpText);

@@ -60,7 +60,7 @@ class ControlsSubState extends MusicBeatSubstate {
 		var bg:FlxSprite = new FlxSprite(Paths.image('menuDesat'));
 		bg.color = 0xff7192fd;
 		bg.antialiasing = Settings.data.antialiasing;
-		bg.gameCenter();
+		bg.screenCenter();
 		add(bg);
 
 		var grid:flixel.addons.display.FlxBackdrop = Util.createBackDrop(80, 80, 160, 160, true, 0x33FFFFFF, 0x0);
@@ -136,7 +136,7 @@ class ControlsSubState extends MusicBeatSubstate {
 
 	function addCenteredText(text:Alphabet) {
 		text.alignment = LEFT;
-		text.gameCenter(X).y -= 55;
+		text.screenCenter(X).y -= 55;
 		text.spawnPos.y -= 55;
 	}
 

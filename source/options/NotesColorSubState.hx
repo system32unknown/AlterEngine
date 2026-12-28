@@ -45,7 +45,7 @@ class NotesColorSubState extends MusicBeatSubstate {
 		onPixel = PlayState.isPixelStage;
 		var bg:FlxSprite = new FlxSprite(Paths.image('menuDesat'));
 		bg.color = 0xFFEA71FD;
-		bg.gameCenter();
+		bg.screenCenter();
 		bg.antialiasing = Settings.data.antialiasing;
 		add(bg);
 
@@ -234,15 +234,15 @@ class NotesColorSubState extends MusicBeatSubstate {
 		if (pointerOverlaps(copyButton)) {
 			copyButton.alpha = 1;
 			if (generalPressed) {
-				Clipboard.text = getShaderColor().toHexString(false, false);
+				Clipboard.setText(getShaderColor().toHexString(false, false));
 				FlxG.sound.play(Paths.sound('scrollMenu'), 0.6);
-				trace('copied: ' + Clipboard.text);
+				trace('copied: ' + Clipboard.getText());
 			}
 			hexTypeNum = -1;
 		} else if (pointerOverlaps(pasteButton)) {
 			pasteButton.alpha = 1;
 			if (generalPressed) {
-				var formattedText:String = Clipboard.text.trim().toUpperCase().replace('#', '').replace('0x', '');
+				var formattedText:String = Clipboard.getText().trim().toUpperCase().replace('#', '').replace('0x', '');
 				var newColor:Null<FlxColor> = FlxColor.fromString('#' + formattedText);
 				if (newColor != null && formattedText.length == 6) {
 					setShaderColor(newColor);

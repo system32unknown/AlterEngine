@@ -32,7 +32,7 @@ class BaseOptionsMenu extends MusicBeatSubstate {
 		
 		bg = new FlxSprite(Paths.image('menuDesat'));
 		bg.color = 0xFFea71fd;
-		bg.gameCenter();
+		bg.screenCenter();
 		bg.antialiasing = Settings.data.antialiasing;
 		add(bg);
 
@@ -353,7 +353,7 @@ class BaseOptionsMenu extends MusicBeatSubstate {
 		if (checkIfEmpty) descString = optionsArray[curSelected].description;
 		descBox.visible = checkIfEmpty;
 		descText.text = descString;
-		descText.gameCenter(Y).y += 270;
+		descText.screenCenter(Y).y += 270;
 
 		for (num => item in grpOptions.members) {
 			item.targetY = num - curSelected;

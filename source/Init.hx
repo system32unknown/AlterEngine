@@ -79,6 +79,6 @@ class Init extends flixel.FlxState {
 		}
 
 		var params:Array<String> = utils.CLIUtil.processArgs();
-		FlxG.switchState(Main.game.initialState);
+		FlxG.switchState(() -> new states.TitleState());
 	}
 }

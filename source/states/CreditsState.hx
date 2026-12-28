@@ -95,7 +95,7 @@ class CreditsState extends MusicBeatState {
 		bg = new FlxSprite(Paths.image('menuDesat'));
 		bg.antialiasing = Settings.data.antialiasing;
 		add(bg);
-		bg.gameCenter();
+		bg.screenCenter();
 
 		add(grpOptions = new FlxTypedGroup<Alphabet>());
 
@@ -214,7 +214,7 @@ class CreditsState extends MusicBeatState {
 		}
 
 		descText.text = sections[curSelected][2];
-		descText.gameCenter(X).y = FlxG.height - descText.height + offsetThing - 60;
+		descText.screenCenter(X).y = FlxG.height - descText.height + offsetThing - 60;
 		descText.updateHitbox();
 
 		if (moveTween != null) moveTween.cancel();
@@ -279,7 +279,7 @@ class CreditSectionState extends MusicBeatState {
 		bg = new FlxSprite(Paths.image('menuDesat'));
 		bg.antialiasing = Settings.data.antialiasing;
 		add(bg);
-		bg.gameCenter();
+		bg.screenCenter();
 
 		add(grpOptions = new FlxTypedGroup<Alphabet>());
 
@@ -386,7 +386,7 @@ class CreditSectionState extends MusicBeatState {
 			var lerpVal:Float = Math.exp(-elapsed * 12);
 			if (item.targetY == 0) {
 				var lastX:Float = item.x;
-				item.gameCenter(X);
+				item.screenCenter(X);
 				item.x = FlxMath.lerp(item.x - 70, lastX, lerpVal);
 			} else item.x = FlxMath.lerp(200 + -40 * Math.abs(item.targetY), item.x, lerpVal);
 		}
@@ -417,7 +417,7 @@ class CreditSectionState extends MusicBeatState {
 		descText.updateHitbox();
 		if (descText.text.trim().length > 0) {
 			descText.visible = descBox.visible = true;
-			descText.gameCenter(X).y = FlxG.height - descText.height + offsetThing - 60;
+			descText.screenCenter(X).y = FlxG.height - descText.height + offsetThing - 60;
 
 			if (moveTween != null) moveTween.cancel();
 			moveTween = FlxTween.tween(descText, {y: descText.y + 75}, 0.25, {ease: FlxEase.sineOut});

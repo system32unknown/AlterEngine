@@ -5,7 +5,6 @@ import flixel.FlxBasic;
 import flixel.FlxObject;
 import flixel.util.FlxSort;
 import openfl.events.KeyboardEvent;
-import shaders.ErrorHandledShader;
 import backend.Highscore;
 import backend.Song;
 import backend.Judgement;
@@ -20,6 +19,7 @@ import utils.system.MemoryUtil;
 import data.*;
 import scripting.*;
 import cutscenes.DialogueBoxPsych;
+import flixel.addons.display.FlxRuntimeShader;
 #if HSCRIPT_ALLOWED import alterhscript.AlterHscript; #end
 
 class PlayState extends MusicBeatState {
@@ -91,6 +91,7 @@ class PlayState extends MusicBeatState {
 
 	public var inst:FlxSound;
 	public var vocals:FlxSound;
+	public var opponentVocals:FlxSound;
 
 	public var dad:Character = null;
 	public var gf:Character = null;
@@ -396,7 +397,7 @@ class PlayState extends MusicBeatState {
 
 		timeBar = new Bar(0, timeTxt.y + (timeTxt.height / 4), 'timeBar', () -> return songPercent);
 		timeBar.scrollFactor.set();
-		timeBar.gameCenter(X);
+		timeBar.screenCenter(X);
 		timeBar.alpha = 0;
 		timeBar.visible = showTime;
 		uiGroup.add(timeBar); uiGroup.add(timeTxt);
@@ -420,7 +421,7 @@ class PlayState extends MusicBeatState {
 		FlxG.worldBounds.set(0, 0, FlxG.width, FlxG.height);
 
 		healthBar = new Bar(0, downScroll ? 50 : FlxG.height * .9, 'healthBar', () -> return healthLerp, 0, 2);
-		healthBar.gameCenter(X);
+		healthBar.screenCenter(X);
 		healthBar.leftToRight = false;
 		healthBar.scrollFactor.set();
 		healthBar.visible = !hideHud;
@@ -442,7 +443,7 @@ class PlayState extends MusicBeatState {
 		scoreTxt.setFormat(Paths.font("babyshark.ttf"), 16, FlxColor.WHITE, CENTER, OUTLINE, FlxColor.BLACK);
 		scoreTxt.visible = !hideHud;
 		scoreTxt.scrollFactor.set();
-		scoreTxt.gameCenter(X);
+		scoreTxt.screenCenter(X);
 		uiGroup.add(scoreTxt);
 
 		botplayTxt = new FlxText(400, healthBar.y + (downScroll ? 70 : -90), FlxG.width - 800, Language.getPhrase("Botplay", "BOTPLAY"), 32);
@@ -823,7 +824,7 @@ class PlayState extends MusicBeatState {
 		spr.scrollFactor.set();
 		spr.updateHitbox();
 		if (isPixelStage) spr.setGraphicSize(Std.int(spr.width * daPixelZoom));
-		spr.gameCenter();
+		spr.screenCenter();
 		spr.antialiasing = popupAntialias;
 		insert(members.indexOf(noteGroup), spr);
 		FlxTween.tween(spr, {alpha: 0}, Conductor.crochet / 1000, {ease: FlxEase.cubeInOut, onComplete: (twn:FlxTween) -> {remove(spr); spr.destroy();}});
@@ -904,7 +905,7 @@ class PlayState extends MusicBeatState {
 		@:privateAccess
 		FlxG.sound.playMusic(inst._sound, 1, false);
 		#if FLX_PITCH FlxG.sound.music.pitch = playbackRate; #end
-		FlxG.sound.music.onFinish.add(() -> finishSong());
+		FlxG.sound.music.onComplete = finishSong.bind();
 		vocals.play();
 
 		setSongTime(Math.max(0, startOnTime - 500) + Conductor.offset);
@@ -937,12 +938,26 @@ class PlayState extends MusicBeatState {
 		Conductor.bpm = songData.bpm;
 
 		vocals = new FlxSound();
-		try {if (SONG.needsVoices) vocals.load(Paths.voices(SONG.song));} catch (e:Dynamic) {}
+		opponentVocals = new FlxSound();
+		try {
+			if (songData.needsVoices) {
+				var playerVocals = Paths.voices(songData.song, (boyfriend.vocalsFile == null || boyfriend.vocalsFile.length < 1) ? 'Player' : boyfriend.vocalsFile);
+				vocals.loadEmbedded(playerVocals != null ? playerVocals : Paths.voices(songData.song));
+
+				var oppVocals = Paths.voices(songData.song, (dad.vocalsFile == null || dad.vocalsFile.length < 1) ? 'Opponent' : dad.vocalsFile);
+				if (oppVocals != null && oppVocals.length > 0) opponentVocals.loadEmbedded(oppVocals);
+			}
+		} catch (e:Dynamic) {}
+
+		#if FLX_PITCH
 		vocals.pitch = playbackRate;
+		opponentVocals.pitch = playbackRate;
+		#end
 		FlxG.sound.list.add(vocals);
+		FlxG.sound.list.add(opponentVocals);
 
 		inst = new FlxSound();
-		try {inst.load(Paths.inst(songData.song));} catch (e:Dynamic) {}
+		try { inst.loadEmbedded(Paths.inst(songData.song));} catch (e:Dynamic) {}
 		FlxG.sound.list.add(inst);
 
 		noteGroup.add(notes = new FlxTypedGroup<Note>());
@@ -2355,17 +2370,17 @@ class PlayState extends MusicBeatState {
 	#if (!flash && sys)
 	public var runtimeShaders:Map<String, Array<String>> = new Map<String, Array<String>>();
 	#end
-	public function createRuntimeShader(shaderName:String):ErrorHandledRuntimeShader {
+	public function createRuntimeShader(shaderName:String):FlxRuntimeShader {
 		#if (!flash && sys)
-		if (!Settings.data.shaders) return new ErrorHandledRuntimeShader(shaderName);
+		if (!Settings.data.shaders) return new FlxRuntimeShader(shaderName);
 
 		if (!runtimeShaders.exists(shaderName) && !initShader(shaderName)) {
 			FlxG.log.warn('Shader $shaderName is missing!');
-			return new ErrorHandledRuntimeShader(shaderName);
+			return new FlxRuntimeShader(shaderName);
 		}
 
 		var arr:Array<String> = runtimeShaders.get(shaderName);
-		return new ErrorHandledRuntimeShader(shaderName, arr[0], arr[1]);
+		return new FlxRuntimeShader(shaderName, arr[0], arr[1]);
 		#else
 		FlxG.log.warn("Platform unsupported for Runtime Shaders!");
 		return null;

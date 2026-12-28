@@ -66,7 +66,7 @@ class LoadingState extends MusicBeatState {
 		add(barGroup);
 
 		var barBack:FlxSprite = new FlxSprite(0, 660).makeSolid(FlxG.width - 300, 25, FlxColor.BLACK);
-		barBack.gameCenter(X);
+		barBack.screenCenter(X);
 		barGroup.add(barBack);
 
 		bar = new FlxSprite(barBack.x + 5, barBack.y + 5).makeSolid(0, 15);
@@ -101,7 +101,7 @@ class LoadingState extends MusicBeatState {
 		#end
 
 		var bg:FlxSprite = new FlxSprite().makeSolid(FlxG.width, FlxG.height, 0xFFCAFF4D);
-		bg.gameCenter();
+		bg.screenCenter();
 		addBehindBar(bg);
 
 		var funkay:FlxSprite = new FlxSprite(Paths.image('funkay'));
@@ -113,7 +113,7 @@ class LoadingState extends MusicBeatState {
 		loadingText = new FlxText(520, 600, 450, Language.getPhrase('stateText', 'Preparing to load assets', ['...']), 32);
 		loadingText.setFormat(Paths.font("vcr.ttf"), loadingText.size, FlxColor.WHITE, CENTER);
 		loadingText.setBorderStyle(OUTLINE_FAST, FlxColor.BLACK, 2);
-		loadingText.gameCenter(X);
+		loadingText.screenCenter(X);
 		addBehindBar(loadingText);
 		super.create();
 

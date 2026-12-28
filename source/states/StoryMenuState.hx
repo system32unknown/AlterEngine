@@ -329,7 +329,7 @@ class StoryMenuState extends MusicBeatState {
 				WeekData.setDirectoryFromWeek(weekFile);
 
 				var weekSprite:MenuItem = new MenuItem(0, bgSprite.y + 396, week);
-				weekSprite.gameCenter(X).y = ((weekSprite.height + 20) * index);
+				weekSprite.screenCenter(X).y = ((weekSprite.height + 20) * index);
 				weekSprite.ID = index;
 				weekSprite.targetY = itemTargetY;
 				weekSprGroup.add(weekSprite);

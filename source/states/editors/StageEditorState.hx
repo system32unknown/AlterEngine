@@ -137,7 +137,7 @@ class StageEditorState extends MusicBeatState implements PsychUIEventHandler.Psy
 			helpText.setFormat(null, 16, FlxColor.WHITE, CENTER);
 			helpText.setBorderStyle(OUTLINE_FAST, FlxColor.BLACK);
 			helpText.scrollFactor.set();
-			helpText.gameCenter();
+			helpText.screenCenter();
 			add(helpText);
 			helpText.y += ((i - str.length / 2) * 32) + 16;
 			helpText.active = false;
@@ -193,7 +193,7 @@ class StageEditorState extends MusicBeatState implements PsychUIEventHandler.Psy
 		tipText.alignment = CENTER;
 		tipText.cameras = [camHUD];
 		tipText.scrollFactor.set();
-		tipText.gameCenter(X);
+		tipText.screenCenter(X);
 		tipText.active = false;
 		add(tipText);
 
@@ -236,7 +236,7 @@ class StageEditorState extends MusicBeatState implements PsychUIEventHandler.Psy
 		posTxt.setFormat(Paths.font('vcr.ttf'), 24, FlxColor.WHITE, CENTER, OUTLINE, FlxColor.BLACK);
 		posTxt.borderSize = 2;
 		posTxt.cameras = [camHUD];
-		posTxt.gameCenter(X);
+		posTxt.screenCenter(X);
 		posTxt.visible = false;
 		add(posTxt);
 
@@ -244,7 +244,7 @@ class StageEditorState extends MusicBeatState implements PsychUIEventHandler.Psy
 		outputTxt.setFormat(null, 24, FlxColor.WHITE, CENTER);
 		outputTxt.setBorderStyle(OUTLINE_FAST);
 		outputTxt.cameras = [camHUD];
-		outputTxt.gameCenter();
+		outputTxt.screenCenter();
 		outputTxt.alpha = 0;
 		add(outputTxt);
 	}
@@ -436,32 +436,32 @@ class StageEditorState extends MusicBeatState implements PsychUIEventHandler.Psy
 
 		var bg:FlxSprite = new FlxSprite().makeSolid(300, 240, FlxColor.BLACK);
 		bg.alpha = 0.6;
-		bg.gameCenter();
+		bg.screenCenter();
 		createPopup.add(bg);
 
 		var txt:FlxText = new FlxText(0, bg.y + 10, 180, 'New Sprite', 24);
-		txt.gameCenter(X);
+		txt.screenCenter(X);
 		txt.alignment = CENTER;
 		createPopup.add(txt);
 
 		var btnY:Int = 320;
 		var btn:PsychUIButton = new PsychUIButton(0, btnY, 'No Animation', () -> loadImage('sprite'));
-		btn.gameCenter(X);
+		btn.screenCenter(X);
 		createPopup.add(btn);
 
 		btnY += 50;
 		var btn:PsychUIButton = new PsychUIButton(0, btnY, 'Animated', () -> loadImage('animatedSprite'));
-		btn.gameCenter(X);
+		btn.screenCenter(X);
 		createPopup.add(btn);
 
 		btnY += 50;
 		var btn:PsychUIButton = new PsychUIButton(0, btnY, 'Solid Color', () -> {
 			var meta:StageEditorMetaSprite = new StageEditorMetaSprite({type: 'square', scale: [200, 200], name: findUnoccupiedName()}, new ModchartSprite());
 			meta.sprite.makeSolid(200, 200);
-			meta.sprite.gameCenter();
+			meta.sprite.screenCenter();
 			insertMeta(meta);
 		});
-		btn.gameCenter(X);
+		btn.screenCenter(X);
 		createPopup.add(btn);
 		add(createPopup);
 		createPopup.visible = createPopup.active = false;
@@ -1473,7 +1473,7 @@ class StageEditorState extends MusicBeatState implements PsychUIEventHandler.Psy
 			openSubState(new BasePrompt(480, 160, 'This file is not inside Psych Engine.', (state:BasePrompt) -> {
 				var txt:FlxText = new FlxText(0, state.bg.y + 60, 460, 'Copy to: "$modFolder"?', 11);
 				txt.alignment = CENTER;
-				txt.gameCenter(X);
+				txt.screenCenter(X);
 				txt.cameras = state.cameras;
 				state.add(txt);
 
@@ -1496,14 +1496,14 @@ class StageEditorState extends MusicBeatState implements PsychUIEventHandler.Psy
 				});
 				btn.normalStyle.bgColor = FlxColor.GREEN;
 				btn.normalStyle.textColor = FlxColor.WHITE;
-				btn.gameCenter(X).x -= 100;
+				btn.screenCenter(X).x -= 100;
 				btn.cameras = state.cameras;
 				state.add(btn);
 				var btn:PsychUIButton = new PsychUIButton(0, btnY, 'Cancel', () -> {
 					_makeNewSprite = null;
 					state.close();
 				});
-				btn.gameCenter(X).x += 100;
+				btn.screenCenter(X).x += 100;
 				btn.cameras = state.cameras;
 				state.add(btn);
 			}));
@@ -1750,7 +1750,7 @@ class StageEditorAnimationSubstate extends FlxSubState {
 			FlxG.camera.scroll.set();
 
 			target.alpha = 1;
-			target.sprite.gameCenter();
+			target.sprite.screenCenter();
 			add(target.sprite);
 			reloadAnimList();
 			trace('Opened substate');

@@ -34,7 +34,7 @@ class VideoSprite extends FlxSpriteGroup {
 		if (!waiting) {
 			cover = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
 			cover.scale.set(FlxG.width + 100, FlxG.height + 100);
-			cover.gameCenter();
+			cover.screenCenter();
 			cover.scrollFactor.set();
 			add(cover);
 		}
@@ -56,7 +56,7 @@ class VideoSprite extends FlxSpriteGroup {
 		if (adjustSize) videoSprite.bitmap.onFormatSetup.add(() -> {
 			videoSprite.setGraphicSize(FlxG.width);
 			videoSprite.updateHitbox();
-			videoSprite.gameCenter();
+			videoSprite.screenCenter();
 		});
 
 		// start video and adjust resolution to screen size

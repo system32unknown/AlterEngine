@@ -227,7 +227,7 @@ class TitleState extends MusicBeatState {
 
 		final txt:FlxText = new FlxText(0, ((i == -1 ? textGroup.length : i) * 60) + 200 + offset, FlxG.width, text, 48);
 		txt.setFormat(Paths.font("babyshark.ttf"), 48, FlxColor.WHITE, CENTER);
-		txt.gameCenter(X);
+		txt.screenCenter(X);
 		textGroup.add(txt);
 	}
 	inline function deleteText():Void {

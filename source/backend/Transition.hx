@@ -31,10 +31,10 @@ class Transition extends FlxSubState {
 			transGradient = FlxGradient.createGradientFlxSprite(width, 1, gradientColors, 1, 0);
 			transGradient.scale.y = height;
 			transGradient.updateHitbox();
-			transGradient.gameCenter(Y);
+			transGradient.screenCenter(Y);
 
 			transBlack = new FlxSprite().makeSolid(width + 400, height, FlxColor.BLACK);
-			transBlack.gameCenter(Y);
+			transBlack.screenCenter(Y);
 
 			if (isTransIn) transGradient.x = transBlack.x - transBlack.width;
 			else transGradient.x = -transGradient.width;
@@ -42,10 +42,10 @@ class Transition extends FlxSubState {
 			transGradient = FlxGradient.createGradientFlxSprite(1, height, gradientColors);
 			transGradient.scale.x = width;
 			transGradient.updateHitbox();
-			transGradient.gameCenter(X);
+			transGradient.screenCenter(X);
 
 			transBlack = new FlxSprite().makeSolid(width, height + 400, FlxColor.BLACK);
-			transBlack.gameCenter(X);
+			transBlack.screenCenter(X);
 
 			if (isTransIn) transGradient.y = transBlack.y - transBlack.height;
 			else transGradient.y = -transGradient.height;

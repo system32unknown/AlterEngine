@@ -120,7 +120,7 @@ class CharacterSelectionState extends MusicBeatState {
 		characterText.setBorderStyle(OUTLINE, FlxColor.BLACK, 5);
 		characterText.camera = camHUD;
 		characterText.scrollFactor.set();
-		characterText.gameCenter(X);
+		characterText.screenCenter(X);
 		add(characterText);
 
 		controlsText = new FlxText(-125, 125, 0, Language.getPhrase('nogf_mode', noGFtext, [noGFSkin]), 20);
@@ -131,7 +131,7 @@ class CharacterSelectionState extends MusicBeatState {
 
 		curIcon = new HealthIcon(char.healthIcon, true);
 		curIcon.scrollFactor.set();
-		curIcon.gameCenter(X);
+		curIcon.screenCenter(X);
 		curIcon.camera = camHUD;
 		updateIconPosition();
 		add(curIcon);
@@ -283,7 +283,7 @@ class CharacterSelectionState extends MusicBeatState {
 			curIcon.color = FlxColor.BLACK;
 			characterText.text = '???';
 		}
-		characterText.gameCenter(X);
+		characterText.screenCenter(X);
 		updateIconPosition();
 	}
 

@@ -1,5 +1,6 @@
 package;
 
+import flixel.FlxGame;
 import openfl.display.Sprite;
 import flixel.input.keyboard.FlxKey;
 import utils.SemanticVersion;
@@ -28,10 +29,6 @@ class Main extends Sprite {
 	public static final game = {
 		width: 1280, // WINDOW width
 		height: 720, // WINDOW height
-		initialState: states.TitleState, // initial game state
-		framerate: 60, // default framerate
-		skipSplash: true, // if the default flixel splash screen should be skipped
-		startFullscreen: false // if the game should start at fullscreen mode
 	};
 
 	public static var fpsVar:FPSCounter;
@@ -52,7 +49,7 @@ class Main extends Sprite {
 	public function new() {
 		super();
 
-		debug.Logs.init();
+		#if FEATURE_LOG_TRACE debug.Logs.init(); #end
 		#if (linux || mac) stage.window.setIcon(lime.graphics.Image.fromFile("icon.png")); #end
 
 		utils.system.PlatformUtil.fixScaling();
@@ -87,7 +84,12 @@ class Main extends Sprite {
 		}
 		#end
 
-		addChild(new backend.FunkinGame(() -> new Init(), game.width, game.height, game.framerate, game.skipSplash, game.startFullscreen));
+		final game:FlxGame = FlxG.game != null ? FlxG.game : backend.FunkinGame.init();
+
+		@:privateAccess
+		game._customSoundTray = flixel.custom.CustomSoundTray;
+
+		addChild(game);
 		addChild(fpsVar = new FPSCounter());
 		fpsVar.visible = Settings.data.showFPS;
 		fpsVar.memDisplay = Settings.data.memCounterType;

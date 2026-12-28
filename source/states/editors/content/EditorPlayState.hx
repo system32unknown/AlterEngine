@@ -21,6 +21,7 @@ class EditorPlayState extends MusicBeatSubstate {
 	var playbackRate:Float = 1;
 	var inst:FlxSound = new FlxSound();
 	var vocals:FlxSound;
+	var opponentVocals:FlxSound;
 
 	var notes:FlxTypedGroup<Note>;
 	var unspawnNotes:Array<Note> = [];
@@ -62,11 +63,12 @@ class EditorPlayState extends MusicBeatSubstate {
 	var showTime:Bool = true;
 
 	var _noteList:Array<Note>;
-	public function new(noteList:Array<Note>, vocal:FlxSound) {
+	public function new(noteList:Array<Note>, allVocals:Array<FlxSound>) {
 		super();
 
 		/* setting up some important data */
-		this.vocals = vocal;
+		this.vocals = allVocals[0];
+		this.opponentVocals = allVocals[1];
 		this._noteList = noteList;
 		this.startPos = Conductor.songPosition;
 		Conductor.songPosition = startPos;
@@ -100,7 +102,7 @@ class EditorPlayState extends MusicBeatSubstate {
 		timeTxt.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, CENTER);
 		timeTxt.setBorderStyle(OUTLINE, FlxColor.BLACK);
 		timeTxt.scrollFactor.set();
-		timeTxt.gameCenter(X);
+		timeTxt.screenCenter(X);
 		timeTxt.visible = showTime;
 		if (downScroll) timeTxt.y = FlxG.height - 44;
 		add(timeTxt);
@@ -237,8 +239,7 @@ class EditorPlayState extends MusicBeatSubstate {
 
 	override function sectionHit() {
 		var curSecNote:Section = PlayState.SONG.notes[curSection];
-		if (curSecNote != null && curSecNote.changeBPM)
-			Conductor.bpm = curSecNote.bpm;
+		if (curSecNote != null && curSecNote.changeBPM) Conductor.bpm = curSecNote.bpm;
 		super.sectionHit();
 	}
 
@@ -254,17 +255,20 @@ class EditorPlayState extends MusicBeatSubstate {
 
 	function startSong():Void {
 		startingSong = false;
-		@:privateAccess inst.load(FlxG.sound.music._sound);
+		@:privateAccess inst.loadEmbedded(FlxG.sound.music._sound);
 		inst.looped = false;
-		inst.onFinish.add(finishSong);
-		inst.volume = vocals.volume = 1;
+		inst.onComplete = finishSong;
+		inst.volume = vocals.volume = opponentVocals.volume = 1;
 		FlxG.sound.list.add(inst);
 
 		FlxG.sound.music.pause();
-		inst.play(); vocals.play();
-		inst.time = vocals.time = startPos - Conductor.offset;
+		inst.play();
+		vocals.play();
+		opponentVocals.play();
+		inst.time = vocals.time = opponentVocals.time = startPos - Conductor.offset;
 
-		songLength = inst.length; // Song duration in a float, useful for the time left feature
+		// Song duration in a float, useful for the time left feature
+		songLength = inst.length;
 	}
 
 	// Borrowed from PlayState
@@ -277,7 +281,8 @@ class EditorPlayState extends MusicBeatSubstate {
 
 		var songData:SwagSong = PlayState.SONG;
 		Conductor.bpm = songData.bpm;
-		inst.volume = vocals.volume = 0;
+
+		inst.volume = vocals.volume = opponentVocals.volume = 0;
 
 		noteGroup.add(notes = new FlxTypedGroup<Note>());
 
@@ -395,8 +400,10 @@ class EditorPlayState extends MusicBeatSubstate {
 
 		inst.pause();
 		vocals.pause();
+		opponentVocals.pause();
+
 		if (finishTimer != null) finishTimer.destroy();
-		Conductor.songPosition = inst.time = vocals.time = startPos - Conductor.offset;
+		Conductor.songPosition = FlxG.sound.music.time = vocals.time = opponentVocals.time = startPos - Conductor.offset;
 		close();
 	}
 
@@ -481,7 +488,7 @@ class EditorPlayState extends MusicBeatSubstate {
 	}
 
 	function opponentNoteHit(note:Note):Void {
-		if (PlayState.SONG.needsVoices) vocals.volume = 1;
+		if (PlayState.SONG.needsVoices && opponentVocals.length <= 0) vocals.volume = 1;
 		strumPlayAnim(true, Std.int(Math.abs(note.noteData)), Conductor.stepCrochet * 1.25 / 1000);
 		note.hitByOpponent = true;
 		if (!note.isSustainNote) invalidateNote(note);

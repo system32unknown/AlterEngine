@@ -27,12 +27,12 @@ class Project extends HXProject {
 	 * REMEMBER TO CHANGE THIS WHEN THE GAME UPDATES!
 	 * You only have to change it here, the rest of the game will query this value.
 	 */
-	static final VERSION:String = "0.1.5";
+	static final VERSION:String = "0.0.1";
 
 	/**
 	 * The game's name. Used as the default window title.
 	 */
-	static final TITLE:String = "AlterEngine";
+	static final TITLE:String = "Alter Engine";
 
 	/**
 	 * A package name used for identifying the app on various app stores.
@@ -69,6 +69,11 @@ class Project extends HXProject {
 	static final COMPANY:String = "Altertoriel";
 
 	/**
+	 * The app's localization languages.
+	 */
+	static final LANGUAGES:Array<String> = ["en"];
+
+	/**
 	 * Asset path globs to always exclude from asset libraries.
 	 */
 	static final EXCLUDE_ASSETS:Array<String> = [".*", "cvs", "thumbs.db", "desktop.ini", "*.hash", "*.md", "*.fla", "*/.git*"];
@@ -77,9 +82,7 @@ class Project extends HXProject {
 	// FEATURES
 	//
 	static final MODS_ALLOWED:FeatureFlag = "MODS_ALLOWED";
-	static final VIDEOS_ALLOWED:FeatureFlag = "VIDEOS_ALLOWED";
 	static final HSCRIPT_ALLOWED:FeatureFlag = "HSCRIPT_ALLOWED";
-	static final DISCORD_ALLOWED:FeatureFlag = "DISCORD_ALLOWED";
 	static final AWARDS_ALLOWED:FeatureFlag = "AWARDS_ALLOWED";
 	static final CRASH_HANDLER:FeatureFlag = "CRASH_HANDLER";
 	static final CHECK_FOR_UPDATES:FeatureFlag = "CHECK_FOR_UPDATES";
@@ -88,22 +91,16 @@ class Project extends HXProject {
 	static final ALTER_DEBUG:FeatureFlag = "ALTER_DEBUG";
 	static final MULTITHREADED_LOADING:FeatureFlag = "MULTITHREADED_LOADING";
 	static final SHOW_LOADING_SCREEN:FeatureFlag = "SHOW_LOADING_SCREEN";
-	static final GITHUB_BUILD:FeatureFlag = "GITHUB_BUILD";
 
 	/**
-	 * `-DULTRA_OPTIMIZED` (WIP / EXPERIMENTAL max-speed build flag).
-	 * Strips debug instrumentation and forces the fastest codegen the
-	 * installed toolchain supports. Enabled with `-DULTRA_OPTIMIZED`.
-	 * Defines this flag toggles (see the ULTRA_OPTIMIZED block in
-	 * configureCompileDefines):
-	 *   ON:  analyzer-optimize, HXCPP_OPTIMIZE_LINK (/GL + /LTCG or -flto)
-	 *   OFF: HXCPP_CHECK_POINTER, HXCPP_STACK_LINE, HXCPP_STACK_TRACE,
-	 *        HXCPP_GC_CHECK_LEAKS, HXCPP_FAST_LINK
-	 *   KEPT: HXCPP_CATCH_SEGV (CrashHandler needs it), fast GC defines,
-	 *        HXCPP_CPP17, HXCPP_NO_ARCH_LEVEL, -dce no
-	 * WIP: may crash code that relied on null-pointer checks / stack traces.
+	 * `-DGITHUB_BUILD`
+	 * If this flag is enabled, the game will use the configuration used by GitHub Actions
+	 * to generate playtest builds to be pushed to the launcher.
+	 *
+	 * This is generally used to forcibly enable debugging features,
+	 * even when the game is built in release mode for performance.
 	 */
-	static final ULTRA_OPTIMIZED:FeatureFlag = "ULTRA_OPTIMIZED";
+	static final GITHUB_BUILD:FeatureFlag = "GITHUB_BUILD";
 
 	/**
 	 * `-DFEATURE_DEBUG_FUNCTIONS`
@@ -122,6 +119,19 @@ class Project extends HXProject {
 	static final FEATURE_DEBUG_TRACY:FeatureFlag = "FEATURE_DEBUG_TRACY";
 
 	/**
+	 * `-DNO_FEATURE_STACK_TRACE`
+	 * If this flag is disabled, the build leaves out HXCPP_STACK_LINE and HXCPP_STACK_TRACE.
+	 */
+	static final FEATURE_STACK_TRACE:FeatureFlag = "FEATURE_STACK_TRACE";
+
+	/**
+	 * `-DFEATURE_DISCORD_RPC`
+	 * If this flag is enabled, the game will enable the Discord Remote Procedure Call library.
+	 * This is used to provide Discord Rich Presence support.
+	 */
+	static final FEATURE_DISCORD_RPC:FeatureFlag = "FEATURE_DISCORD_RPC";
+
+	/**
 	 * `-DFEATURE_FUNKVIS`
 	 * If this flag is enabled, the game will enable the Funkin Visualizer library.
 	 * This is used to provide audio visualization like Nene's speaker.
@@ -129,28 +139,53 @@ class Project extends HXProject {
 	 */
 	static final FEATURE_FUNKVIS:FeatureFlag = "FEATURE_FUNKVIS";
 
+	/**
+	 * `-DFEATURE_HIGH_DPI`
+	 * If this flag is enabled, the game will use high dpi which improves the quality by alot.
+	 */
+	static final FEATURE_HIGH_DPI:FeatureFlag = "FEATURE_HIGH_DPI";
+
+	/**
+	 * `-DFEATURE_LOG_TRACE`
+	 * If this flag is enabled, the game will print debug traces to the console.
+	 * Disable to improve performance a bunch.
+	 */
+	static final FEATURE_LOG_TRACE:FeatureFlag = "FEATURE_LOG_TRACE";
+
+	/**
+	 * `-DFEATURE_VIDEO_PLAYBACK`
+	 * If this flag is enabled, the game will enable support for video playback.
+	 * This requires the hxvlc library.
+	 */
+	static final FEATURE_VIDEO_PLAYBACK:FeatureFlag = "FEATURE_VIDEO_PLAYBACK";
+
 	//
 	// CONFIGURATION FUNCTIONS
 	//
 	public function new():Void {
 		super();
 
-		setenv('HAXEPATH', './'); // Fixes an issue for haxelibs that use native C++ files until Haxe 5 releases.
-
 		#if !target.unicode
-		if (isWindowsHost()) Sys.command("chcp 65001 > nul");
+		if (isWindowsHost()) Sys.command("chcp 65001 > nul"); // Enable code page 65001 for unicode support
 		#end
 
 		flair();
-		configureApp();
-
 		displayTarget();
 		configureFeatureFlags();
-		configureCompileDefines();
+		configureApp();
 		configureOutputDir();
+
+		if (isRun() || isInstall()) {
+			// These commands dont really need much in order to run so to improve the speed, we return here.
+			return;
+		}
+
+		configureCompileDefines();
+		configureIncludeMacros();
+		configureCustomMacros();
 		configureHaxelibs();
 		configureAssets();
-		configureIcons();
+		if (!isLinux()) configureIcons();
 		if (isCPP()) buildHxCppTools();
 	}
 
@@ -189,6 +224,9 @@ class Project extends HXProject {
 		// If for some reason we have multiple source directories, we can add more entries here.
 		this.sources.push(SOURCE_DIR);
 
+		// set the app' local languages.
+		this.languages = LANGUAGES;
+
 		// Configure the window.
 		// Automatically configure FPS.
 		this.window.fps = 60;
@@ -201,12 +239,14 @@ class Project extends HXProject {
 		this.window.hardware = true;
 		this.window.vsync = false;
 		this.window.depthBuffer = false;
-		this.window.allowHighDPI = !isMac();
+		// force / allow high DPI
+		this.window.allowHighDPI = FEATURE_HIGH_DPI.isEnabled(this);
 
 		if (isDesktop()) {
 			this.window.orientation = Orientation.LANDSCAPE;
 			this.window.fullscreen = false;
 			this.window.resizable = true;
+			this.window.vsync = false;
 		}
 	}
 
@@ -219,7 +259,7 @@ class Project extends HXProject {
 			case Platform.WINDOWS: info('Target Platform: Windows');
 			case Platform.MAC: info('Target Platform: MacOS');
 			case Platform.LINUX: info('Target Platform: Linux');
-			default: error('Unsupported platform! (got $target)');
+			default: error('Unsupported platform (got $target)');
 		}
 
 		if (isCPP()) info('Target Language: C++');
@@ -241,16 +281,21 @@ class Project extends HXProject {
 	 */
 	function configureFeatureFlags():Void {
 		// You can explicitly override any of these.
-		// For example, `-DMODS_ALLOWED` or `-DVIDEOS_ALLOWED`
+		// For example, `-DMODS_ALLOWED` or `-DFEATURE_VIDEO_PLAYBACK`
+
+		//
+		// BUILD FLAGS
+		//
+
+		// Should be false unless explicitly requested.
+		GITHUB_BUILD.apply(this, false);
 
 		CRASH_HANDLER.apply(this, true);
 		AWARDS_ALLOWED.apply(this, true);
 		CHECK_FOR_UPDATES.apply(this, true);
 		if (isDesktop()) {
 			MODS_ALLOWED.apply(this, !isWeb());
-			VIDEOS_ALLOWED.apply(this, (!isWeb() || !is32Bit()));
 			HSCRIPT_ALLOWED.apply(this, true);
-			DISCORD_ALLOWED.apply(this, true);
 		}
 
 		TRANSLATIONS_ALLOWED.apply(this, true);
@@ -260,8 +305,20 @@ class Project extends HXProject {
 		MULTITHREADED_LOADING.apply(this, true);
 		SHOW_LOADING_SCREEN.apply(this, true);
 
-		FEATURE_DEBUG_FUNCTIONS.apply(this, isDebug());
 		FEATURE_FUNKVIS.apply(this, true);
+		FEATURE_LOG_TRACE.apply(this, true);
+
+		// Video playback should be enabled on desktop.
+		FEATURE_VIDEO_PLAYBACK.apply(this, true);
+
+		// Should be true on debug builds or if GITHUB_BUILD is enabled.
+		FEATURE_DEBUG_FUNCTIONS.apply(this, isDebug() || GITHUB_BUILD.isEnabled(this));
+
+		// Should be true on desktop, non-tester builds.
+		// We don't want testers to accidentally leak songs to their Discord friends!
+		FEATURE_DISCORD_RPC.apply(this, isDesktop() && !FEATURE_DEBUG_FUNCTIONS.isEnabled(this));
+
+		FEATURE_HIGH_DPI.apply(this, true);
 	}
 
 	/**
@@ -271,17 +328,22 @@ class Project extends HXProject {
 		// Enable OpenFL's error handler. Required for the crash logger.
 		setHaxedef("openfl-enable-handle-error");
 
-		// Enable stack trace tracking. Good for debugging but has a (minor) performance impact.
-		if (CRASH_HANDLER.isEnabled(this) && isCPP()) {
-			setHaxedef("HXCPP_CHECK_POINTER");
+		// Enable OpenFL's experimental event-pooling flag. Fixes the broken event allocation.
+		setHaxedef("openfl_pool_events");
+
+		// Disable a macro in Lime that generates a random number for Assets.cache.version every build.
+		// This doesn't seem to be of any use and it causes lime.utils.AssetCache to be re-compiled on every build.
+		setHaxedef("lime_disable_assets_version");
+
+		setHaxedef("HXCPP_CHECK_POINTER");
+		if (!FEATURE_STACK_TRACE.isDisabled(this)) {
 			setHaxedef("HXCPP_STACK_LINE");
 			setHaxedef("HXCPP_STACK_TRACE");
-			setHaxedef("HXCPP_CATCH_SEGV");
 		}
 
+		setHaxedef("hscriptPos");
 		if (HSCRIPT_ALLOWED.isEnabled(this)) {
 			addHaxeMacro("macros.KeepMacro.keep()");
-			setHaxedef("hscriptPos");
 	
 			setHaxedef("CUSTOM_CLASSES");
 			setHaxedef("HSCRIPT_ABSTRACT_SUPPORT");
@@ -303,18 +365,16 @@ class Project extends HXProject {
 
 		// Allow memory to go above 1GB.
 		setHaxedef("HXCPP_GC_BIG_BLOCKS");
-		if (DISCORD_ALLOWED.isEnabled(this)) setHaxedef("DISCORD_DISABLE_IO_THREAD");
+		if (!FEATURE_DEBUG_TRACY.isEnabled(this)) setHaxedef("HXCPP_GC_GENERATIONAL");
+		if (FEATURE_DISCORD_RPC.isEnabled(this)) setHaxedef("DISCORD_DISABLE_IO_THREAD");
 
 		// Disable the built in pause screen when unfocusing the game.
 		setHaxedef("FLX_NO_FOCUS_LOST_SCREEN");
-		if (isDesktop()) setHaxedef("FLX_NO_TOUCH");
 
 		// Cleaner looking compiler errors.
 		setHaxedef("message.reporting", "pretty");
 
-		addHaxeMacro("macros.FlxMacro.initMacros()");
-
-		if (VIDEOS_ALLOWED.isEnabled(this)) {
+		if (FEATURE_VIDEO_PLAYBACK.isEnabled(this)) {
 			if (isDebug()) setHaxedef("HXC_LIBVLC_LOGGING");
 			setHaxedef("HXVLC_NO_SHARE_DIRECTORY");
 		}
@@ -328,57 +388,31 @@ class Project extends HXProject {
 			setHaxedef("absolute-paths"); // Fix source locations so Tracy can see them
 		}
 
-		if (ULTRA_OPTIMIZED.isEnabled(this)) {
-			// WIP: experimental max-speed build. See the flag doc above.
-			// hxcpp 4.3.2 has NO HXCPP_OPTIMIZE_SPEED/SIZE/O3 defines (grep
-			// toolchain + tools = zero hits): MSVC already emits /O2 in
-			// release (msvc-toolchain.xml:67,79) which is max-speed for cl,
-			// and gcc/clang already use -O2 (linux-toolchain.xml:35). So the
-			// real speed levers are: enable whole-program link-time codegen
-			// (HXCPP_OPTIMIZE_LINK → /GL + /LTCG, or -flto) and drop the
-			// fast-link default that forces INCREMENTAL LTCG.
-
-			// UNSET: debug instrumentation overhead (hxcpp toolchain applies
-			// each by emitting -D flags to haxe in common-defines.xml).
-			unsetHaxedef("HXCPP_CHECK_POINTER"); // null-pointer checks
-			unsetHaxedef("HXCPP_STACK_LINE"); // line info in stack traces
-			unsetHaxedef("HXCPP_STACK_TRACE"); // stack frame tracking
-			unsetHaxedef("HXCPP_GC_CHECK_LEAKS"); // GC leak scanning
-
-			// KEEP: HXCPP_CATCH_SEGV — CrashHandler.init() registers
-			// __hxcpp_set_critical_error_handler and CallStack.exceptionStack()
-			// in onUncaughtError; HXCPP_CATCH_SEGV enables SEH translation
-			// in hxcpp (Debug.cpp:273-279, StackContext.h:448) that keeps
-			// segfaults catchable as haxe exceptions instead of hard crashes.
-			// Removing it would crash the game instead of showing the crash
-			// screen; the overhead is negligible so we keep it.
-
-			// ENABLE: link-time codegen (whole-program LTCG/LTO).
-			// msvc-toolchain.xml:83 → -GL (compile), :123/:148 → -LTCG (link).
-			// linux-toolchain.xml:31, mac-toolchain.xml:51 → -flto.
-			// HXCPP_FAST_LINK must be unset first so hxcpp uses full LTCG
-			// rather than HXCPP_LTCG_INCREMENTAL (finish-setup.xml:34).
-			unsetHaxedef("HXCPP_FAST_LINK");
-			setHaxedef("HXCPP_OPTIMIZE_LINK");
-
-			// FORCE: analyzer-optimize is normally only set in !isDebug(); ensure it
-			// regardless of build type when ULTRA is on.
-			setHaxedef("analyzer-optimize");
-
-			// DCE: keep "-dce no" (already in haxeflags above). This game
-			// is moddable with heavy runtime reflection (128+ Reflect.* calls
-			// across 15+ source files, plus hscript-improved dynamic dispatch).
-			// -dce full would strip dead code that mods may reference via
-			// Reflect.field/callMethod at runtime → null-access crashes.
-			// Safer to keep -dce no and rely on analyzer-optimize instead.
-
-			info("ULTRA_OPTIMIZED: experimental max-speed build enabled (native target)");
-		}
-
 		if (command == "update" || isDisplay() || hasDefine("display") || hasDefine("display_details")) {
 			unsetHaxedef("HSCRIPT_ABSTRACT_SUPPORT");
 			unsetHaxedef("CUSTOM_CLASSES");
 		}
+	}
+
+	/**
+	 * Set compilation flags which manage dead code elimination.
+	 */
+	function configureIncludeMacros() {
+		// Disable dead code elimination.
+		// This prevents functions that are unused by the base game from being unavailable to HScript.
+		addHaxeFlag("-dce no");
+
+		// Ensure all flixel-animate classes are available at runtime.
+		addHaxeMacro("include('animate')");
+		addHaxeMacro("macros.FlxMacro.initMacros()");
+	}
+
+	/**
+	 * Set compilation flags which manage bespoke build-time macros.
+	 */
+	function configureCustomMacros():Void {
+		// These macros allow additions of new functionality to existing Flixel. -->
+		addHaxeMacro("addMetadata('@:build(macros.FlxMacro.buildFlxSprite())', 'flixel.FlxSprite')");
 	}
 
 	function configureOutputDir():Void {
@@ -393,10 +427,7 @@ class Project extends HXProject {
 		app.path = buildDir;
 	}
 
-	function configureHaxelibs():Void {
-		addHaxelib('lime'); // Game engine backend
-		addHaxelib('openfl'); // Game engine backend
-
+	function configureHaxelibs():Void { 
 		addHaxelib('flixel'); // Game engine
 		addHaxelib('flixel-addons'); // Additional utilities for Flixel
 		addHaxelib('flixel-animate'); // Texture atlas rendering
@@ -413,9 +444,9 @@ class Project extends HXProject {
 
 		if (isDebug() && isCPP()) addHaxelib('hxcpp-debug-server'); // VSCode debug support
 
-		if (VIDEOS_ALLOWED.isEnabled(this)) addHaxelib('hxvlc'); // Video playback
-		if (isLinux() && !isDebug()) addHaxelib('hxgamemode'); // FeralInteractive gamemode
-		if (DISCORD_ALLOWED.isEnabled(this)) addHaxelib('hxdiscord_rpc'); // Discord API
+		if (FEATURE_VIDEO_PLAYBACK.isEnabled(this)) addHaxelib('hxvlc'); // Video playback
+		if (isLinux()) addHaxelib('hxgamemode'); // FeralInteractive gamemode
+		if (FEATURE_DISCORD_RPC.isEnabled(this)) addHaxelib('hxdiscord_rpc'); // Discord API
 
 		if (FEATURE_FUNKVIS.isEnabled(this)) {
 			addHaxelib('funkin.vis'); // Audio visualization
@@ -444,7 +475,7 @@ class Project extends HXProject {
 		removeAssetPath("assets/week_assets");
 
 		if (TRANSLATIONS_ALLOWED.isEnabled(this)) addAssetPath("assets/translations", null, "default", ["*"], exclude, shouldEmbed);
-		if (VIDEOS_ALLOWED.isEnabled(this)) addAssetPath("assets/videos", null, "default", ["*"], exclude, shouldEmbed);
+		if (FEATURE_VIDEO_PLAYBACK.isEnabled(this)) addAssetPath("assets/videos", null, "default", ["*"], exclude, shouldEmbed);
 
 		if (MODS_ALLOWED.isEnabled(this)) {
 			addAssetPath("example_mods", "mods", "default", ["*"], exclude, shouldEmbed); 

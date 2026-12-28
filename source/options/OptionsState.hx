@@ -36,7 +36,7 @@ class OptionsState extends MusicBeatState {
 		bg.antialiasing = Settings.data.antialiasing;
 		bg.color = 0xFFea71fd;
 		bg.updateHitbox();
-		bg.gameCenter();
+		bg.screenCenter();
 		add(bg);
 
 		add(grpOptions = new FlxTypedGroup<Alphabet>());
@@ -56,7 +56,7 @@ class OptionsState extends MusicBeatState {
 		if (re) grpOptions.clear();
 		for (num => option in options[curPage]) {
 			var optionText:Alphabet = new Alphabet(200, 0, Language.getPhrase('options_$option', option), BOLD, CENTER);
-			optionText.gameCenter();
+			optionText.screenCenter();
 			optionText.y += (92 * (num - (options[curPage].length / 2))) + 45;
 			grpOptions.add(optionText);
 		}

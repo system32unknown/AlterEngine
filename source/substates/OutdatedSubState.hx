@@ -28,7 +28,7 @@ class OutdatedSubState extends MusicBeatSubstate {
 			-----------------------------------------------\n
 			Thank you for using the Engine!', 32);
 		txt.setFormat(Paths.font("vcr.ttf"), txt.size, FlxColor.WHITE, CENTER);
-		txt.gameCenter(Y);
+		txt.screenCenter(Y);
 		txt.alpha = 0.0;
 		add(txt);
 

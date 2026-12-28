@@ -203,14 +203,6 @@ class MusicBeatState extends flixel.FlxState {
 		return val ?? 4;
 	}
 
-	/**
-	 * Refreshes the stage, by redoing the render order of all props.
-	 * It does this based on the `zIndex` of each prop.
-	 */
-	public function refresh():Void {
-		sort(utils.SortUtil.byZIndex, flixel.util.FlxSort.ASCENDING);
-	}
-
 	function refreshMaxBPM():Void {
 		curStepLimit = Settings.data.updateStepLimit;
 		maxBPM = curStepLimit > 0 ? curStepLimit * GameplaySettingsSubState.defaultBPM * Settings.data.framerate : Math.POSITIVE_INFINITY;

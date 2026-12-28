@@ -109,19 +109,19 @@ class PsychUIInputText extends FlxSpriteGroup {
 
 				case X, C: // cut/copy selected text to clipboard
 					if (caretIndex >= 0 && selectIndex != 0 && caretIndex != selectIndex) {
-						Clipboard.text = text.substring(caretIndex, selectIndex);
+						Clipboard.setText(text.substring(caretIndex, selectIndex));
 						if (flxKey == X) deleteSelection();
 					}
 
 				case V: // paste from clipboard
-					if (Clipboard.text == null) return;
+					if (!Clipboard.hasText()) return;
+					var clipBoardTxt:String = Clipboard.getText();
 
-					if (selectIndex > -1 && selectIndex != caretIndex)
-						deleteSelection();
+					if (selectIndex > -1 && selectIndex != caretIndex) deleteSelection();
 
 					var lastText:String = text;
-					text = text.substring(0, caretIndex) + Clipboard.text + text.substring(caretIndex);
-					caretIndex += Clipboard.text.length;
+					text = text.substring(0, caretIndex) + clipBoardTxt + text.substring(caretIndex);
+					caretIndex += clipBoardTxt.length;
 					if (onChange != null) onChange(lastText, text);
 					if (broadcastInputTextEvent) PsychUIEventHandler.event(CHANGE_EVENT, this);
 
@@ -304,8 +304,7 @@ class PsychUIInputText extends FlxSpriteGroup {
 				_nextAccent = NONE;
 
 			case N: // it only supports tilde
-				if (_nextAccent == TILDE)
-					charCode += 0xD1 - 0x4E;
+				if (_nextAccent == TILDE) charCode += 0xD1 - 0x4E;
 				else _typeLetter(getAccentCharCode(_nextAccent));
 
 				_typeLetter(charCode);
@@ -318,9 +317,7 @@ class PsychUIInputText extends FlxSpriteGroup {
 				onPressEnter(e);
 
 			default:
-				if (charCode < 1)
-					if ((charCode = getAccentCharCode(_nextAccent)) < 1)
-						return;
+				if (charCode < 1) if ((charCode = getAccentCharCode(_nextAccent)) < 1) return;
 
 				if (lastAccent != NONE) _typeLetter(getAccentCharCode(lastAccent));
 				else if (_nextAccent != NONE) _typeLetter(getAccentCharCode(_nextAccent));
@@ -425,8 +422,7 @@ class PsychUIInputText extends FlxSpriteGroup {
 				selection.x += diff;
 				selection.scale.x -= diff;
 			}
-			if (selection.x + selection.scale.x > textObj.x + textObj.width)
-				selection.scale.x += (textObj.x + textObj.width - selection.x - selection.scale.x);
+			if (selection.x + selection.scale.x > textObj.x + textObj.width) selection.scale.x += (textObj.x + textObj.width - selection.x - selection.scale.x);
 
 			selection.updateHitbox();
 

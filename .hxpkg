@@ -3,23 +3,26 @@
 		"profile": "default",
 		"pkgs": [
 			{
-				"name": "lime"
+				"name": "lime",
+				"link": "https://github.com/FunkinCrew/lime"
 			},
 			{
 				"name": "openfl",
-				"link": "https://github.com/system32unknown/openfl"
+				"link": "https://github.com/FunkinCrew/openfl"
 			},
 			{
 				"name": "flixel",
-				"link": "https://github.com/system32unknown/flixel-alter"
+				"link": "https://github.com/FunkinCrew/flixel",
+				"branch": "85273538e0c9e9273d7830c232d62e78be8d7439"
 			},
 			{
 				"name": "flixel-addons",
-				"link": "https://github.com/system32unknown/flixel-addons"
+				"link": "https://github.com/FunkinCrew/flixel-addons"
 			},
 			{
 				"name": "flixel-animate",
-				"link": "https://github.com/MaybeMaru/flixel-animate"
+				"link": "https://github.com/FunkinCrew/flixel-animate",
+				"branch": "f3f211c82187c17d19492cc4ad1c287cbd05840e"
 			},
 			{
 				"name": "hscript-improved",

@@ -3,13 +3,13 @@ package debug;
 import haxe.Log;
 import haxe.PosInfos;
 
-import flixel.system.debug.log.FlxLogStyle;
+import flixel.system.debug.log.LogStyle;
 
 import utils.system.NativeUtil;
 import utils.system.Ansi.AnsiColor;
 
 // Credit by Codename Engine Team
-class Logs {
+final class Logs {
 	public static function init():Void {
 		Log.trace = function(v:Dynamic, ?infos:Null<PosInfos>) {
 			final data = [{fgColor: CYAN, text: '${infos.fileName}:${infos.lineNumber}: '}, {text: Std.string(v)}];
@@ -19,11 +19,33 @@ class Logs {
 			printChunks(prepareColoredTrace(data, TRACE));
 		};
 
-		FlxG.log.styles.normal.onLog.add((d:Any, ?pos:PosInfos) -> onLog(FlxG.log.styles.normal, d, pos));
-		FlxG.log.styles.warning.onLog.add((d:Any, ?pos:PosInfos) -> onLog(FlxG.log.styles.warning, d, pos));
-		FlxG.log.styles.error.onLog.add((d:Any, ?pos:PosInfos) -> onLog(FlxG.log.styles.error, d, pos));
-		FlxG.log.styles.notice.onLog.add((d:Any, ?pos:PosInfos) -> onLog(FlxG.log.styles.notice, d, pos));
-		FlxG.log.styles.console.onLog.add((d:Any, ?pos:PosInfos) -> onLog(FlxG.log.styles.console, d, pos));
+		flixel.system.frontEnds.LogFrontEnd.onLogs = function(data, style, fireOnce) {
+			var prefix:String = "[FLIXEL]";
+			var level:Level = TRACE;
+
+			if (style == LogStyle.CONSOLE) {
+				prefix = "> ";
+				level = TRACE;
+			} else if (style == LogStyle.ERROR) {
+				prefix = "[FLIXEL]";
+				level = ERROR;
+			} else if (style == LogStyle.NORMAL) {
+				prefix = "[FLIXEL]";
+				level = TRACE;
+			} else if (style == LogStyle.NOTICE) {
+				prefix = "[FLIXEL]";
+				level = WARNING;
+			} else if (style == LogStyle.WARNING) {
+				prefix = "[FLIXEL]";
+				level = WARNING;
+			}
+
+			var d:Dynamic = data;
+			if (!(d is Array)) d = [d];
+
+			var a:Array<Dynamic> = d;
+			for (e in [for (e in a) Std.string(e)]) traceColored([{text: '$prefix ', fgColor: CYAN}, {text: e}], level);
+		};
 	}
 
 	public static function trace(text:String):Void
@@ -74,34 +96,6 @@ class Logs {
 	//----------- [ Private API ] -----------//
 
 	static var _showing:Bool = false;
-
-	static function onLog(Style:FlxLogStyle, Data:Any, ?Pos:PosInfos):Void {
-		var prefix:String = "[FLIXEL]";
-		var level:Level = TRACE;
-
-		if (Style == FlxG.log.styles.console) {
-			prefix = "";
-			level = TRACE;
-		} else if (Style == FlxG.log.styles.error) {
-			prefix = "[FLIXEL]";
-			level = ERROR;
-		} else if (Style == FlxG.log.styles.normal) {
-			prefix = "[FLIXEL]";
-			level = TRACE;
-		} else if (Style == FlxG.log.styles.notice) {
-			prefix = "[FLIXEL]";
-			level = WARNING;
-		} else if (Style == FlxG.log.styles.warning) {
-			prefix = "[FLIXEL]";
-			level = WARNING;
-		}
-
-		var d:Dynamic = Data;
-		if (!(d is Array)) d = [d];
-
-		var a:Array<Dynamic> = d;
-		for (e in [for (e in a) Std.string(e)]) traceColored([{text: '$prefix ', fgColor: CYAN}, {text: e}], level);
-	}
 }
 
 enum abstract Level(Int) from Int to Int {

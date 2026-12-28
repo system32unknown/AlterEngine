@@ -43,7 +43,7 @@ class FreeplaySectionSubstate extends FlxSubState {
 		bg = new FlxSprite(Paths.image('menuDesat'));
 		bg.scrollFactor.set();
 		bg.updateHitbox();
-		bg.gameCenter();
+		bg.screenCenter();
 		bg.antialiasing = Settings.data.antialiasing;
 		bg.alpha = 0;
 		add(bg);
@@ -158,12 +158,12 @@ class FreeplaySectionSubstate extends FlxSubState {
 		if (graphic != null) sectionSpr.loadGraphic(graphic);
 
 		sectionSpr.updateHitbox();
-		sectionSpr.gameCenter();
+		sectionSpr.screenCenter();
 
 		if (lastShownSection != daSection) {
 			lastShownSection = daSection;
 			sectionTxt.text = daSection.toUpperCase();
-			sectionTxt.gameCenter(X).y = sectionSpr.y;
+			sectionTxt.screenCenter(X).y = sectionSpr.y;
 		} else sectionTxt.y = sectionSpr.y;
 	}
 

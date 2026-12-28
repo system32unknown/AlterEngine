@@ -39,12 +39,12 @@ class PreloadListSubState extends FlxSubState implements PsychUIEvent {
 		bg.alpha = 0.8;
 		bg.scale.set(520, 520);
 		bg.updateHitbox();
-		bg.gameCenter();
+		bg.screenCenter();
 		bg.cameras = cameras;
 		add(bg);
 
 		var titleText:FlxText = new FlxText(0, bg.y + 30, 400, 'Preload List', 24);
-		titleText.gameCenter(X);
+		titleText.screenCenter(X);
 		titleText.alignment = CENTER;
 		titleText.cameras = cameras;
 		add(titleText);
@@ -148,7 +148,7 @@ class PreloadListSubState extends FlxSubState implements PsychUIEvent {
 				}
 			});
 		});
-		loadFileBtn.gameCenter(X);
+		loadFileBtn.screenCenter(X);
 		loadFileBtn.cameras = cameras;
 		loadFileBtn.x -= 120;
 		add(loadFileBtn);
@@ -157,7 +157,7 @@ class PreloadListSubState extends FlxSubState implements PsychUIEvent {
 			if (!fileDialog.completed) return;
 			fileDialog.openDirectory('Load a folder...', () -> addToList(new Path(fileDialog.path.replace('\\', '/')), true));
 		});
-		loadFolderBtn.gameCenter(X);
+		loadFolderBtn.screenCenter(X);
 		loadFolderBtn.cameras = cameras;
 		add(loadFolderBtn);
 
@@ -167,7 +167,7 @@ class PreloadListSubState extends FlxSubState implements PsychUIEvent {
 			if (saveCallback != null) saveCallback(preloadList);
 			close();
 		});
-		saveBtn.gameCenter(X);
+		saveBtn.screenCenter(X);
 		saveBtn.cameras = cameras;
 		saveBtn.x += 120;
 		saveBtn.normalStyle.bgColor = FlxColor.GREEN;

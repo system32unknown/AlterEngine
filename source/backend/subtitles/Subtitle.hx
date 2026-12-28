@@ -38,7 +38,7 @@ class Subtitle extends flixel.addons.text.FlxTypeText {
 		setFormat(data.font, data.subtitleSize, FlxColor.WHITE, CENTER);
 		setBorderStyle(OUTLINE, FlxColor.BLACK, 2);
 		antialiasing = Settings.data.antialiasing;
-		if (data.centerScreen) gameCenter(data.centerAxis);
+		if (data.centerScreen) screenCenter(data.centerAxis);
 	}
 
 	/**

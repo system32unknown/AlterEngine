@@ -1,17 +1,24 @@
 package states.editors.content;
 
-import openfl.net.FileReference;
-import openfl.net.FileFilter;
-import openfl.events.Event;
-
 import haxe.Exception;
+import lime.ui.FileDialog;
+import lime.ui.FileDialogFilter;
+import openfl.events.Event;
+import openfl.net.FileFilter;
+import openfl.net.FileReference;
 import sys.io.File;
-import lime.ui.*;
 
-// Currently only supports OPEN and SAVE, might change that in the future, who knows
+enum FileBrowseType {
+	OPEN;
+	OPEN_MULTIPLE;
+	OPEN_DIRECTORY;
+	SAVE;
+}
+
 class FileDialogHandler extends flixel.FlxBasic {
 	var _fileRef:FileReferenceCustom;
-	var _dialogMode:FileDialogType = OPEN;
+	var _dialogMode:FileBrowseType = OPEN;
+
 	public function new() {
 		_fileRef = new FileReferenceCustom();
 		_fileRef.addEventListener(Event.CANCEL, onCancelFn);
@@ -45,6 +52,7 @@ class FileDialogHandler extends flixel.FlxBasic {
 		this._dialogMode = OPEN;
 		_startUp(onComplete, onCancel, onError);
 		if (filter == null) filter = [new FileFilter('JSON', 'json')];
+		#if mac filter = []; #end
 
 		removeEvents();
 		_currentEvent = onLoadComplete;
@@ -67,10 +75,10 @@ class FileDialogHandler extends flixel.FlxBasic {
 	public var data:String;
 	public var path:String;
 	public var completed:Bool = true;
+
 	function onSaveComplete(_) {
 		@:privateAccess
 		this.path = _fileRef._trackSavedPath;
-		this.completed = true;
 		trace('Saved file to: $path');
 
 		removeEvents();
@@ -82,7 +90,6 @@ class FileDialogHandler extends flixel.FlxBasic {
 		@:privateAccess
 		this.path = _fileRef.__path;
 		this.data = File.getContent(this.path);
-		this.completed = true;
 		trace('Loaded file from: $path');
 
 		removeEvents();
@@ -93,7 +100,6 @@ class FileDialogHandler extends flixel.FlxBasic {
 	function onLoadDirectoryComplete(_) {
 		@:privateAccess
 		this.path = _fileRef.__path;
-		this.completed = true;
 		trace('Loaded directory: $path');
 
 		removeEvents();
@@ -104,7 +110,7 @@ class FileDialogHandler extends flixel.FlxBasic {
 	function onCancelFn(_) {
 		removeEvents();
 		this.completed = true;
-		if (onCancel != null) onError();
+		if (onCancel != null) onCancel();
 	}
 
 	function onErrorFn(_) {
@@ -125,7 +131,7 @@ class FileDialogHandler extends flixel.FlxBasic {
 
 	function removeEvents() {
 		if (_currentEvent == null) return;
-		
+
 		_fileRef.removeEventListener(#if desktop Event.SELECT #else Event.COMPLETE #end, _currentEvent);
 		_currentEvent = null;
 	}
@@ -148,22 +154,59 @@ class FileDialogHandler extends flixel.FlxBasic {
 class FileReferenceCustom extends FileReference {
 	@:allow(states.editors.content.FileDialogHandler)
 	var _trackSavedPath:String;
+
 	override function saveFileDialog_onSelect(path:String):Void {
 		_trackSavedPath = path;
 		super.saveFileDialog_onSelect(path);
 	}
-	
-	public function browseEx(browseType:FileDialogType = OPEN, ?defaultName:String, ?title:String = null, ?typeFilter:Array<FileFilter> = null):Bool {
+
+	public function browseEx(browseType:FileBrowseType = OPEN, ?defaultName:String, ?title:String = null, ?typeFilter:Array<FileFilter> = null):Bool {
 		__data = null;
 		__path = null;
 
 		#if desktop
-		var filter:Null<String> = utils.FileUtil.convertTypeFilter(typeFilter);
+		var filters:Array<FileDialogFilter> = null;
 
-		var openFileDialog:FileDialog = new FileDialog();
-		openFileDialog.onCancel.add(openFileDialog_onCancel);
-		openFileDialog.onSelect.add(openFileDialog_onSelect);
-		openFileDialog.browse(browseType, filter, defaultName, title);
+		if (typeFilter != null) {
+			filters = [];
+
+			for (type in typeFilter) {
+				var pattern = StringTools.replace(type.extension, "*.", "");
+				filters.push(new FileDialogFilter(type.description, pattern));
+			}
+		}
+
+		var win = lime.app.Application.current.window;
+
+		switch (browseType) {
+			case OPEN:
+				FileDialog.openFile(win, function(paths:Array<String>, _filter:FileDialogFilter) {
+					if (paths != null && paths.length > 0) openFileDialog_onSelect(paths[0]);
+					else openFileDialog_onCancel();
+				}, filters, defaultName, false);
+				return true;
+
+			case OPEN_MULTIPLE:
+				FileDialog.openFile(win, function(paths:Array<String>, _filter:FileDialogFilter) {
+					if (paths != null && paths.length > 0) openFileDialog_onSelect(paths[0]);
+					else openFileDialog_onCancel();
+				}, filters, defaultName, true);
+				return true;
+
+			case OPEN_DIRECTORY:
+				FileDialog.openDirectory(win, function(paths:Array<String>) {
+					if (paths != null && paths.length > 0) openFileDialog_onSelect(paths[0]);
+					else openFileDialog_onCancel();
+				}, defaultName, false);
+				return true;
+
+			case SAVE:
+				FileDialog.saveFile(win, function(path:String, _filter:FileDialogFilter) {
+					if (path != null && path.length > 0) openFileDialog_onSelect(path);
+					else openFileDialog_onCancel();
+				}, filters, defaultName);
+				return true;
+		}
 		return true;
 		#else
 		return false;

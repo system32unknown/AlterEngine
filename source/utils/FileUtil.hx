@@ -3,10 +3,12 @@ package utils;
 import haxe.io.Path;
 import lime.utils.Bytes;
 import lime.ui.FileDialog;
+import openfl.Lib;
 import openfl.net.FileFilter;
 import openfl.net.FileReference;
 import openfl.events.Event;
 import openfl.events.IOErrorEvent;
+import openfl.filesystem.File as OFLFile;
 
 /**
  * Utilities for reading and writing files on various platforms.
@@ -65,18 +67,15 @@ class FileUtil {
 	 * @param typeFilter TODO What does this do?
 	 * @return Whether the file dialog was opened successfully.
 	 */
-	public static function browseForDirectory(?typeFilter:Array<FileFilter>, onSelect:(String) -> Void, ?onCancel:() -> Void, ?defaultPath:String, ?dialogTitle:String):Bool {
+	public static function browseForDirectory(?typeFilter:Array<FileFilter>, onSelect:(String) -> Void, ?onCancel:() -> Void, ?defaultPath:String, ?dialogTitle:String):Void {
 		#if desktop
-		var filter:Null<String> = convertTypeFilter(typeFilter);
-		var fileDialog:FileDialog = new FileDialog();
-		fileDialog.onSelect.add(onSelect);
-		if (onCancel != null) fileDialog.onCancel.add(onCancel);
-		fileDialog.browse(OPEN_DIRECTORY, filter, defaultPath, dialogTitle);
-		return true;
-		#else
-		Logs.warn('browseForDirectory not implemented for this platform');
-		if (onCancel != null) onCancel();
-		return false;
+		FileDialog.openDirectory(Lib.current.stage.window, dialogTitle, (filepaths:Array<String>) -> {
+			if (filepaths.length > 0) {
+				if (onSelect != null) onSelect(filepaths[0]);
+			} else {
+				if (onCancel != null) onCancel();
+			}
+		}, defaultPath, false);
 		#end
 	}
 
@@ -123,18 +122,16 @@ class FileUtil {
 	 *
 	 * @return Whether the file dialog was opened successfully.
 	 */
-	public static function browseForMultipleFiles(?typeFilter:Array<FileFilter>, onSelect:(Array<String>) -> Void, ?onCancel:() -> Void, ?defaultPath:String, ?dialogTitle:String):Bool {
+	public static function browseForMultipleFiles(?typeFilter:Array<FileFilter>, onSelect:(Array<String>) -> Void, ?onCancel:() -> Void, ?defaultPath:String,
+			?dialogTitle:String):Void {
 		#if desktop
-		var filter:Null<String> = convertTypeFilter(typeFilter);
-		var fileDialog:FileDialog = new FileDialog();
-		fileDialog.onSelectMultiple.add(onSelect);
-		if (onCancel != null) fileDialog.onCancel.add(onCancel);
-		fileDialog.browse(OPEN_MULTIPLE, filter, defaultPath, dialogTitle);
-		return true;
-		#else
-		Logs.warn('browseForMultipleFiles not implemented for this platform');
-		if (onCancel != null) onCancel();
-		return false;
+		FileDialog.openFile(Lib.current.stage.window, dialogTitle, (filepaths:Array<String>, filter) -> {
+			if (filepaths.length > 0) {
+				if (onSelect != null) onSelect(filepaths);
+			} else {
+				if (onCancel != null) onCancel();
+			}
+		}, @:privateAccess OFLFile.__getFilterTypes(typeFilter ?? []), defaultPath, true);
 		#end
 	}
 
@@ -144,39 +141,38 @@ class FileUtil {
 	 * @param typeFilter TODO What does this do?
 	 * @return Whether the file dialog was opened successfully.
 	 */
-	public static function browseForSaveFile(?typeFilter:Array<FileFilter>, onSelect:(String)->Void, ?onCancel:()->Void, ?defaultPath:String, ?dialogTitle:String):Bool {
+	public static function browseForSaveFile(?typeFilter:Array<FileFilter>, onSelect:(String) -> Void, ?onCancel:() -> Void, ?defaultPath:String, ?dialogTitle:String):Void {
 		#if desktop
-		var filter:Null<String> = convertTypeFilter(typeFilter);
-		var fileDialog:FileDialog = new FileDialog();
-		fileDialog.onSelect.add(onSelect);
-		if (onCancel != null) fileDialog.onCancel.add(onCancel);
-		fileDialog.browse(SAVE, filter, defaultPath, dialogTitle);
-		return true;
-		#else
-		Logs.warn('browseForSaveFile not implemented for this platform');
-		if (onCancel != null) onCancel();
-		return false;
+		FileDialog.saveFile(Lib.current.stage.window, dialogTitle, (filepath:String, filter) -> {
+			if (filepath != null) {
+				if (onSelect != null) onSelect(filepath);
+			} else {
+				if (onCancel != null) onCancel();
+			}
+		}, @:privateAccess OFLFile.__getFilterTypes(typeFilter ?? []), defaultPath);
 		#end
 	}
 
 	/**
 	 * Browses for a single file location, then writes the provided `haxe.io.Bytes` data and calls `onSave(path)` when done.
-	 * Works great on only desktop.
 	 *
-	 * @return Whether the file dialog was opened successfully.
+	 * @param dialogTitle The title of the dialog.
+	 * @param data The data to write to the file.
+	 * @param typeFilter The file type filter to use.
+	 * @param onSave The callback to execute when the file is saved.
+	 * @param onCancel The callback to execute when the dialog is cancelled.
+	 * @param defaultPath The default path to open the dialog at.
 	 */
-	public static function saveFile(data:Bytes, ?typeFilter:Array<FileFilter>, onSave:(String)->Void, ?onCancel:()->Void, ?defaultFileName:String, ?dialogTitle:String):Bool {
+	public static function saveFile(dialogTitle:String, data:Bytes, ?typeFilter:Array<FileFilter>, ?onSave:(String) -> Void, ?onCancel:() -> Void, ?defaultPath:String):Void {
 		#if desktop
-		var filter:Null<String> = convertTypeFilter(typeFilter);
-		var fileDialog:FileDialog = new FileDialog();
-		fileDialog.onSave.add(onSave);
-		if (onCancel != null) fileDialog.onCancel.add(onCancel);
-		fileDialog.save(data, filter, defaultFileName, dialogTitle);
-		return true;
-		#else
-		Logs.warn('saveFile not implemented for this platform');
-		if (onCancel != null) onCancel();
-		return false;
+		FileDialog.saveFile(Lib.current.stage.window, dialogTitle, (filepath:String, filter) -> {
+			if (filepath != null) {
+				if (data != null) Bytes.toFile(filepath, data);
+				if (onSave != null) onSave(filepath);
+			} else {
+				if (onCancel != null) onCancel();
+			}
+		}, @:privateAccess OFLFile.__getFilterTypes(typeFilter ?? []), defaultPath);
 		#end
 	}
 
@@ -194,7 +190,7 @@ class FileUtil {
 	 * @param typeFilter TODO What does this do?
 	 * @return Whether the file dialog was opened successfully.
 	 */
-	public static function saveMultipleFiles(resources:Array<haxe.zip.Entry>, ?onSaveAll:(Array<String>)->Void, ?onCancel:()->Void, ?defaultPath:String, force:Bool = false):Bool {
+	public static function saveMultipleFiles(resources:Array<haxe.zip.Entry>, ?onSaveAll:(Array<String>) -> Void, ?onCancel:() -> Void, ?defaultPath:String, force:Bool = false):Bool {
 		#if desktop
 		// Prompt the user for a directory, then write all of the files to there.
 		var onSelectDir:(String) -> Void = (targetPath:String) -> {
@@ -227,7 +223,7 @@ class FileUtil {
 	 *
 	 * @param	callback The function to call when the file is loaded.
 	 */
-	public static function browseFileReference(callback:(FileReference)->Void):Void {
+	public static function browseFileReference(callback:(FileReference) -> Void):Void {
 		var file:FileReference = new FileReference();
 		file.addEventListener(Event.SELECT, (e:Event) -> {
 			var selectedFileRef:FileReference = e.target;
@@ -382,6 +378,7 @@ class FileUtil {
 	}
 
 	static var tempDir:Null<String> = null;
+
 	/**
 	 * Get the path to a temporary directory we can use for writing files.
 	 * Only works on native.
@@ -562,30 +559,36 @@ class FileUtilSandboxed {
 		throw 'Direct file reading by path is not supported on this platform.';
 		return null;
 		#end
-
 	}
+
 	public static function writeStringToPath(path:String, data:String, mode:FileWriteMode = Skip):Void {
 		if (isProtected(path = sanitizePath(path), false)) throw 'Cannot write to protected path: $path';
 		FileUtil.writeStringToPath(path, data, mode);
 	}
+
 	public static function writeBytesToPath(path:String, data:Bytes, mode:FileWriteMode = Skip):Void {
 		if (isProtected(path = sanitizePath(path), false)) throw 'Cannot write to protected path: $path';
 		FileUtil.writeBytesToPath(path, data, mode);
 	}
+
 	public static function appendStringToPath(path:String, data:String):Void {
 		if (isProtected(path = sanitizePath(path), false)) throw 'Cannot write to protected path: $path';
 		FileUtil.appendStringToPath(path, data);
 	}
+
 	public static function getDirSize(path:String):Int {
 		return FileUtil.getDirSize(sanitizePath(path));
 	}
+
 	public static function createDirIfNotExists(dir:String):Void {
 		var sanitizedPath:String = sanitizePath(dir);
 		if (!FileSystem.isDirectory(sanitizedPath)) FileSystem.createDirectory(sanitizedPath);
 	}
+
 	public static function openFolder(pathFolder:String, createIfNotExists:Bool = true):Void {
 		FileUtil.openFolder(sanitizePath(pathFolder), createIfNotExists);
 	}
+
 	public static function openSelectFile(path:String):Void {
 		FileUtil.openSelectFile(sanitizePath(path));
 	}

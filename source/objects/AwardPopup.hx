@@ -109,7 +109,7 @@ class AwardPopup extends Sprite {
 			return;
 		}
 
-		var time:Int = Lib.getTimer();
+		var time:Float = Lib.getTimer();
 		var elapsed:Float = (time - timePassed) * .001;
 		timePassed = time;
 

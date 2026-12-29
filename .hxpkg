@@ -4,33 +4,27 @@
 		"pkgs": [
 			{
 				"name": "lime",
-				"link": "https://github.com/FunkinCrew/lime",
-				"branch": "0cdce151aad7aa78688a5de749aabbd43fb1cccd"
+				"link": "https://github.com/FunkinCrew/lime"
 			},
 			{
 				"name": "openfl",
-				"link": "https://github.com/FunkinCrew/openfl",
-				"branch": "c8c205657007da6a4556707351806367f590b57e"
+				"link": "https://github.com/FunkinCrew/openfl"
 			},
 			{
 				"name": "flixel",
-				"link": "https://github.com/FunkinCrew/flixel",
-				"branch": "85273538e0c9e9273d7830c232d62e78be8d7439"
+				"link": "https://github.com/FunkinCrew/flixel"
 			},
 			{
 				"name": "flixel-addons",
-				"link": "https://github.com/FunkinCrew/flixel-addons",
-				"branch": "922bcc04bb8eac7dd69fc208877d94c8dc239dd2"
+				"link": "https://github.com/FunkinCrew/flixel-addons"
 			},
 			{
 				"name": "flixel-animate",
-				"link": "https://github.com/FunkinCrew/flixel-animate",
-				"branch": "f3f211c82187c17d19492cc4ad1c287cbd05840e"
+				"link": "https://github.com/FunkinCrew/flixel-animate"
 			},
 			{
 				"name": "hxcpp-debug-server",
-				"link": "https://github.com/FunkinCrew/hxcpp-debugger",
-				"branch": "7459934666a473a4cc4d066ba4a93ef92f1ce94c"
+				"link": "https://github.com/FunkinCrew/hxcpp-debugger"
 			},
 			{
 				"name": "hscript-improved",

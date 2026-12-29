@@ -119,7 +119,7 @@ final class ByteBeat {
 		if (input == null) return null;
 		var tmpSound:Sound = new Sound();
 		tmpSound.loadCompressedDataFromByteArray(openfl.utils.ByteArray.fromBytes(input));
-		return new FlxSound().loadEmbedded(tmpSound);
+		return new FlxSound().loadAudio(tmpSound);
 	}
 
 	/**

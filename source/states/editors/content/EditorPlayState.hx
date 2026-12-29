@@ -255,7 +255,7 @@ class EditorPlayState extends MusicBeatSubstate {
 
 	function startSong():Void {
 		startingSong = false;
-		@:privateAccess inst.loadEmbedded(FlxG.sound.music._sound);
+		@:privateAccess inst.loadAudio(FlxG.sound.music._sound);
 		inst.looped = false;
 		inst.onComplete = finishSong;
 		inst.volume = vocals.volume = opponentVocals.volume = 1;

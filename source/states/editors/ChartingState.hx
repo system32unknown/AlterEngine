@@ -1472,7 +1472,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 		if (PlayState.SONG.needsVoices) {
 			try {
 				var playerVocals:Sound = Paths.voices(PlayState.SONG.song, (characterData.vocalsP1 == null || characterData.vocalsP1.length < 1) ? 'Player' : characterData.vocalsP1);
-				vocals.loadEmbedded(playerVocals != null ? playerVocals : Paths.voices(PlayState.SONG.song));
+				vocals.loadAudio(playerVocals != null ? playerVocals : Paths.voices(PlayState.SONG.song));
 				vocals.volume = 0;
 				vocals.play();
 				vocals.pause();
@@ -1480,7 +1480,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 
 				var oppVocals:Sound = Paths.voices(PlayState.SONG.song, (characterData.vocalsP2 == null || characterData.vocalsP2.length < 1) ? 'Opponent' : characterData.vocalsP2);
 				if (oppVocals != null && oppVocals.length > 0) {
-					opponentVocals.loadEmbedded(oppVocals);
+					opponentVocals.loadAudio(oppVocals);
 					opponentVocals.volume = 0;
 					opponentVocals.play();
 					opponentVocals.pause();

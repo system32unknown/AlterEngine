@@ -418,7 +418,7 @@ class FreeplayState extends MusicBeatState {
 						if (loadedVocals == null) loadedVocals = Paths.voices(PlayState.SONG.song);
 
 						if (loadedVocals != null && loadedVocals.length > 0) {
-							vocals.loadEmbedded(loadedVocals);
+							vocals.loadAudio(loadedVocals);
 							FlxG.sound.list.add(vocals);
 							vocals.persist = vocals.looped = true;
 							vocals.volume = 0.8;
@@ -433,7 +433,7 @@ class FreeplayState extends MusicBeatState {
 						var loadedVocals = Paths.voices(PlayState.SONG.song, (oppVocals != null && oppVocals.length > 0) ? oppVocals : 'Opponent');
 
 						if (loadedVocals != null && loadedVocals.length > 0) {
-							opponentVocals.loadEmbedded(loadedVocals);
+							opponentVocals.loadAudio(loadedVocals);
 							FlxG.sound.list.add(opponentVocals);
 							opponentVocals.persist = opponentVocals.looped = true;
 							opponentVocals.volume = 0.8;

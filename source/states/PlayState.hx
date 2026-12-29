@@ -942,10 +942,10 @@ class PlayState extends MusicBeatState {
 		try {
 			if (songData.needsVoices) {
 				var playerVocals = Paths.voices(songData.song, (boyfriend.vocalsFile == null || boyfriend.vocalsFile.length < 1) ? 'Player' : boyfriend.vocalsFile);
-				vocals.loadEmbedded(playerVocals != null ? playerVocals : Paths.voices(songData.song));
+				vocals.loadAudio(playerVocals != null ? playerVocals : Paths.voices(songData.song));
 
 				var oppVocals = Paths.voices(songData.song, (dad.vocalsFile == null || dad.vocalsFile.length < 1) ? 'Opponent' : dad.vocalsFile);
-				if (oppVocals != null && oppVocals.length > 0) opponentVocals.loadEmbedded(oppVocals);
+				if (oppVocals != null && oppVocals.length > 0) opponentVocals.loadAudio(oppVocals);
 			}
 		} catch (e:Dynamic) {}
 
@@ -957,7 +957,7 @@ class PlayState extends MusicBeatState {
 		FlxG.sound.list.add(opponentVocals);
 
 		inst = new FlxSound();
-		try { inst.loadEmbedded(Paths.inst(songData.song));} catch (e:Dynamic) {}
+		try { inst.loadAudio(Paths.inst(songData.song));} catch (e:Dynamic) {}
 		FlxG.sound.list.add(inst);
 
 		noteGroup.add(notes = new FlxTypedGroup<Note>());

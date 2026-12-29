@@ -311,12 +311,12 @@ class Project extends HXProject {
 		// Video playback should be enabled on desktop.
 		FEATURE_VIDEO_PLAYBACK.apply(this, true);
 
-		// Should be true on debug builds or if GITHUB_BUILD is enabled.
-		FEATURE_DEBUG_FUNCTIONS.apply(this, isDebug() || GITHUB_BUILD.isEnabled(this));
+		// Should be true on debug builds.
+		FEATURE_DEBUG_FUNCTIONS.apply(this, isDebug());
 
 		// Should be true on desktop, non-tester builds.
 		// We don't want testers to accidentally leak songs to their Discord friends!
-		FEATURE_DISCORD_RPC.apply(this, isDesktop() && !FEATURE_DEBUG_FUNCTIONS.isEnabled(this));
+		FEATURE_DISCORD_RPC.apply(this, isDesktop() && FEATURE_DEBUG_FUNCTIONS.isDisabled(this));
 
 		FEATURE_HIGH_DPI.apply(this, true);
 	}
@@ -336,7 +336,7 @@ class Project extends HXProject {
 		setHaxedef("lime_disable_assets_version");
 
 		setHaxedef("HXCPP_CHECK_POINTER");
-		if (!FEATURE_STACK_TRACE.isDisabled(this)) {
+		if (FEATURE_STACK_TRACE.isEnabled(this)) {
 			setHaxedef("HXCPP_STACK_LINE");
 			setHaxedef("HXCPP_STACK_TRACE");
 		}
@@ -349,6 +349,7 @@ class Project extends HXProject {
 			setHaxedef("HSCRIPT_ABSTRACT_SUPPORT");
 		}
 
+		setHaxedef("FLX_NO_HEALTH");
 		if (FEATURE_DEBUG_FUNCTIONS.isDisabled(this)) {
 			setHaxedef("no-deprecation-warnings");
 			setHaxedef("FLX_NO_DEBUG"); // If we aren't using the Flixel debugger, strip it out.

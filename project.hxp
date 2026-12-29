@@ -290,6 +290,7 @@ class Project extends HXProject {
 		// Should be false unless explicitly requested.
 		GITHUB_BUILD.apply(this, false);
 
+		FEATURE_STACK_TRACE.apply(this, true);
 		CRASH_HANDLER.apply(this, true);
 		AWARDS_ALLOWED.apply(this, true);
 		CHECK_FOR_UPDATES.apply(this, true);

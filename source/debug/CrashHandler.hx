@@ -1,6 +1,8 @@
 package debug;
 
-// crash handler stuff
+// Crash Handler Stuff
+import haxe.CallStack;
+import haxe.CallStack.StackItem;
 import flixel.util.FlxSignal.FlxTypedSignal;
 import openfl.events.UncaughtErrorEvent;
 import openfl.events.ErrorEvent;
@@ -17,6 +19,11 @@ import utils.WindowUtil;
 @:nullSafety
 class CrashHandler {
 	public static final LOG_FOLDER:String = 'logs';
+
+	/**
+	 * The stack of an error that was caught and rethrown elsewhere.
+	 */
+	public static var pendingStack:Null<Array<StackItem>> = null;
 
 	/**
 	 * Called before exiting the game when a standard error occurs, like a thrown exception.
@@ -129,7 +136,10 @@ class CrashHandler {
 	 */
 	static function getError():String {
 		var error:String = '';
-		for (stackItem in haxe.CallStack.exceptionStack(true)) {
+		var callStack:Array<StackItem> = pendingStack ?? CallStack.exceptionStack(true);
+		pendingStack = null;
+
+		for (stackItem in callStack) {
 			switch (stackItem) {
 				case FilePos(_, file, line, column):
 					error += ' in $file#$line';

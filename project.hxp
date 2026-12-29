@@ -398,7 +398,6 @@ class Project extends HXProject {
 
 		// Ensure all flixel-animate classes are available at runtime.
 		addHaxeMacro("include('animate')");
-		addHaxeMacro("macros.FlxMacro.initMacros()");
 	}
 
 	/**
@@ -407,6 +406,7 @@ class Project extends HXProject {
 	function configureCustomMacros():Void {
 		// These macros allow additions of new functionality to existing Flixel. -->
 		addHaxeMacro("addMetadata('@:build(macros.FlxMacro.buildFlxSprite())', 'flixel.FlxSprite')");
+		addHaxeMacro("macros.FlxMacro.initMacros()");
 	}
 
 	function configureOutputDir():Void {
@@ -434,7 +434,6 @@ class Project extends HXProject {
 		if (HSCRIPT_ALLOWED.isEnabled(this)) addHaxelib('hscript-improved'); // Scripting
 		addHaxelib('thx.core'); // General utility library, "the lodash of Haxe"
 		addHaxelib('thx.semver'); // Version string handling
-
 
 		if (isDebug() && isCPP()) addHaxelib('hxcpp-debug-server'); // VSCode debug support
 

@@ -35,24 +35,6 @@ class NativeUtil {
 		return System.platformLabel.toLowerCase().indexOf(ver.toLowerCase()) != -1;
 
 	/**
-	 * Displays a native message box dialog.
-	 *
-	 * On Windows, this uses the system message box implementation via `PlatformUtil`.
-	 * On other platforms, it falls back to the Lime window alert dialog.
-	 *
-	 * @param caption The title of the message box window.
-	 * @param message The body text displayed inside the message box.
-	 * @param icon Optional icon type to display (Windows only).
-	 */
-	public static function showMessageBox(caption:String, message:String, icon:utils.system.PlatformUtil.MessageBoxIcon = MSG_WARNING):Void {
-		#if windows
-		PlatformUtil.showMessageBox(caption, message, icon);
-		#else
-		lime.app.Application.current.window.alert(message, caption);
-		#end
-	}
-
-	/**
 	 * Sets the console foreground and background colors using ANSI escape codes.
 	 *
 	 * - On Windows (non-hl targets), colors are applied using `PlatformUtil`.

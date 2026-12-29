@@ -157,7 +157,7 @@ class Awards {
 	inline static function loadAwardJson(path:String, addMods:Bool = true):Array<Dynamic> {
 		var retVal:Array<Dynamic> = null;
 		inline function errorMessage(title:String, message:String):Void {
-			utils.system.NativeUtil.showMessageBox(message, title, MSG_ERROR);
+			utils.WindowUtil.alert(ERROR, message, title);
 			Logs.error('$title - $message');
 		}
 

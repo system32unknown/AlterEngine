@@ -1,7 +1,7 @@
 package shaders;
 
 import lime.graphics.opengl.GLProgram;
-import utils.system.NativeUtil;
+import utils.WindowUtil;
 import haxe.Exception;
 
 class ErrorHandledShader extends flixel.system.FlxAssets.FlxShader implements IErrorHandler {
@@ -26,9 +26,9 @@ class ErrorHandledShader extends flixel.system.FlxAssets.FlxShader implements IE
 
 		var crashLogPath:String = '$LOG_FOLDER/shader_${shaderName}_${dateNow}.txt';
 		File.saveContent(crashLogPath, error);
-		NativeUtil.showMessageBox('Error log saved at: $crashLogPath', alertTitle, MSG_ERROR);
+		WindowUtil.alert(ERROR, 'Error log saved at: $crashLogPath', alertTitle);
 		#else
-		NativeUtil.showMessageBox('Error logs aren\'t created on debug builds, check the trace log instead.', alertTitle, MSG_ERROR);
+		WindowUtil.alert(ERROR, 'Error logs aren\'t created on debug builds, check the trace log instead.', alertTitle);
 		#end
 		onError(error);
 	}

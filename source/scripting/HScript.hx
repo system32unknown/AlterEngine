@@ -146,7 +146,7 @@ class HScript extends AlterHscript {
 
 			#if (!flash && sys)
 			"FlxRuntimeShader" => flixel.addons.display.FlxRuntimeShader,
-			"ErrorHandledRuntimeShader" => shaders.ErrorHandledShader.ErrorHandledRuntimeShader,
+			// "ErrorHandledRuntimeShader" => shaders.ErrorHandledShader.ErrorHandledRuntimeShader,
 			#end
 			'ShaderFilter' => openfl.filters.ShaderFilter,
 

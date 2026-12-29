@@ -8,8 +8,13 @@ import openfl.text.Font;
 class FunkinCache extends openfl.utils.AssetCache {
 	public static var instance:FunkinCache;
 
+	/** Internal **/
 	@:noCompletion public var bitmapData2:Map<String, BitmapData>;
+
+	/** Internal **/
 	@:noCompletion public var font2:Map<String, Font>;
+
+	/** Internal **/
 	@:noCompletion public var sound2:Map<String, Sound>;
 
 	public function new() {
@@ -23,6 +28,25 @@ class FunkinCache extends openfl.utils.AssetCache {
 
 		FlxG.signals.preStateSwitch.add(() -> instance.clearSecondLayer());
 		FlxG.signals.postStateSwitch.add(() -> instance.moveToSecondLayer());
+	}
+
+	static inline function promote<T>(layer:Map<String, T>, second:Map<String, T>, id:String):T {
+		var hi:T = layer.get(id);
+		if (hi != null) return hi;
+
+		hi = second.get(id);
+		if (hi != null) {
+			second.remove(id);
+			layer.set(id, hi);
+		}
+
+		return hi;
+	}
+
+	static inline function remove<T>(layer:Map<String, T>, second:Map<String, T>, id:String):Bool {
+		final remove:Bool = layer.remove(id);
+		final remove2:Bool = second.remove(id);
+		return remove || remove2;
 	}
 
 	public function moveToSecondLayer() {
@@ -50,16 +74,8 @@ class FunkinCache extends openfl.utils.AssetCache {
 	 * @param	id	The ID of the cached BitmapData
 	 * @return	The cached BitmapData instance
 	 */
-	public override function getBitmapData(id:String):BitmapData {
-		var s:BitmapData = bitmapData.get(id);
-		if (s != null) return s;
-		var s2:BitmapData = bitmapData2.get(id);
-		if (s2 != null) {
-			bitmapData2.remove(id);
-			bitmapData.set(id, s2);
-		}
-		return s2;
-	}
+	public override function getBitmapData(id:String):BitmapData
+		return promote(bitmapData, bitmapData2, id);
 
 	/**
 	 * Retrieves a cached Font.
@@ -67,16 +83,8 @@ class FunkinCache extends openfl.utils.AssetCache {
 	 * @param	id	The ID of the cached Font
 	 * @return	The cached Font instance
 	 */
-	public override function getFont(id:String):Font {
-		var s:Font = font.get(id);
-		if (s != null) return s;
-		var s2:Font = font2.get(id);
-		if (s2 != null) {
-			font2.remove(id);
-			font.set(id, s2);
-		}
-		return s2;
-	}
+	public override function getFont(id:String):Font
+		return promote(font, font2, id);
 
 	/**
 	 * Retrieves a cached Sound.
@@ -84,16 +92,8 @@ class FunkinCache extends openfl.utils.AssetCache {
 	 * @param	id	The ID of the cached Sound
 	 * @return	The cached Sound instance
 	 */
-	public override function getSound(id:String):Sound {
-		var s:Sound = sound.get(id);
-		if (s != null) return s;
-		var s2:Sound = sound2.get(id);
-		if (s2 != null) {
-			sound2.remove(id);
-			sound.set(id, s2);
-		}
-		return s2;
-	}
+	public override function getSound(id:String):Sound
+		return promote(sound, sound2, id);
 
 	/**
 	 * Checks whether a BitmapData asset is cached.
@@ -101,9 +101,8 @@ class FunkinCache extends openfl.utils.AssetCache {
 	 * @param	id	The ID of a BitmapData asset
 	 * @return	Whether the object has been cached
 	 */
-	public override function hasBitmapData(id:String):Bool {
+	public override function hasBitmapData(id:String):Bool
 		return bitmapData.exists(id) || bitmapData2.exists(id);
-	}
 
 	/**
 	 * Checks whether a Font asset is cached.
@@ -111,9 +110,8 @@ class FunkinCache extends openfl.utils.AssetCache {
 	 * @param	id	The ID of a Font asset
 	 * @return	Whether the object has been cached
 	 */
-	public override function hasFont(id:String):Bool {
+	public override function hasFont(id:String):Bool
 		return font.exists(id) || font2.exists(id);
-	}
 
 	/**
 	 * Checks whether a Sound asset is cached.
@@ -121,9 +119,8 @@ class FunkinCache extends openfl.utils.AssetCache {
 	 * @param	id	The ID of a Sound asset
 	 * @return	Whether the object has been cached
 	 */
-	public override function hasSound(id:String):Bool {
+	public override function hasSound(id:String):Bool
 		return sound.exists(id) || sound2.exists(id);
-	}
 
 	/**
 	 * Removes a BitmapData from the cache.
@@ -133,7 +130,7 @@ class FunkinCache extends openfl.utils.AssetCache {
 	 */
 	public override function removeBitmapData(id:String):Bool {
 		#if lime LimeAssets.cache.image.remove(id); #end
-		return bitmapData.remove(id) || bitmapData2.remove(id);
+		return remove(bitmapData, bitmapData2, id);
 	}
 
 	/**
@@ -144,7 +141,7 @@ class FunkinCache extends openfl.utils.AssetCache {
 	 */
 	public override function removeFont(id:String):Bool {
 		#if lime LimeAssets.cache.font.remove(id); #end
-		return font.remove(id) || font2.remove(id);
+		return remove(font, font2, id);
 	}
 
 	/**
@@ -155,6 +152,6 @@ class FunkinCache extends openfl.utils.AssetCache {
 	 */
 	public override function removeSound(id:String):Bool {
 		#if lime LimeAssets.cache.audio.remove(id); #end
-		return sound.remove(id) || sound2.remove(id);
+		return remove(sound, sound2, id);
 	}
 }

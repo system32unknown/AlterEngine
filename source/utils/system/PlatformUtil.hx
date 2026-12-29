@@ -172,11 +172,6 @@ class PlatformUtil {
 	#end
 	public static function getMousePos():Array<Float> return #if windows [untyped __cpp__("mousePos.x"), untyped __cpp__("mousePos.y")] #else [0, 0] #end;
 
-	#if (cpp && windows)
-	@:functionCode('return MessageBox(GetActiveWindow(), message, caption, icon | MB_SETFOREGROUND);')
-	#end
-	public static function showMessageBox(caption:String, message:String, icon:MessageBoxIcon = MSG_WARNING):Int return 0;
-
 	/**
 	 * Allocates a new console window for the current process on Windows (cpp target only).
 	 *
@@ -513,13 +508,6 @@ class PlatformUtil {
 	public static function flashWindow(count:Int, timeout:Int, flag:FlashWFlags):Bool {
 		return false;
 	}
-}
-
-enum abstract MessageBoxIcon(Int) {
-	var MSG_ERROR:MessageBoxIcon = 0x00000010;
-	var MSG_QUESTION:MessageBoxIcon = 0x00000020;
-	var MSG_WARNING:MessageBoxIcon = 0x00000030;
-	var MSG_INFORMATION:MessageBoxIcon = 0x00000040;
 }
 
 enum abstract FlashWFlags(Int) {

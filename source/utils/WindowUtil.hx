@@ -1,6 +1,8 @@
 package utils;
 
 import flixel.util.FlxSignal.FlxTypedSignal;
+import lime.app.Application;
+import lime.ui.WindowVSyncMode;
 #if FEATURE_DEBUG_TRACY
 import cpp.vm.tracy.TracyProfiler;
 import openfl.events.Event;
@@ -70,8 +72,41 @@ class WindowUtil {
 	 * NOTE: Call this from the main thread ONLY!
 	 */
 	public static function initTracy():Void {
-		FlxG.stage.addEventListener(Event.EXIT_FRAME, (e:Event) -> TracyProfiler.frameMark());
 		TracyProfiler.setThreadName("main");
 	}
 	#end
+
+	/**
+	 * Displays a native system alert dialog.
+	 * @param type The type/severity icon of the message box (e.g. ERROR, WARNING, INFORMATION). Defaults to INFORMATION.
+	 * @param message The main body content/description of the alert dialog.
+	 * @param title The title text displayed in the window header.
+	 * @param buttons Optional list of custom button labels for the dialog.
+	 * @return Callback.
+	 */
+	public static function alert(type:lime.ui.MessageBoxType = INFORMATION, ?message:String, ?title:String, ?buttons:Array<String>):Int {
+		var callBack:Int = 0;
+		@:privateAccess FlxG.sound?.onFocusLost();
+
+		if (Application.current.window != null) callBack = Application.current.window.alert(type, message, title, buttons);
+		else callBack = Application.current.alert(type, message, title, buttons);
+
+		@:privateAccess FlxG.sound?.onFocus();
+		return callBack;
+	}
+
+	/**
+	 * Modifies the VSync mode of the application window.
+	 * @param value The desired VSync mode to use.
+	 */
+	public static function setVSyncMode(value:WindowVSyncMode):Void {
+		var res:Bool = FlxG.stage.application.window.setVSyncMode(value);
+
+		// SDL_GL_SetSwapInterval returns the value we assigned on success, https://wiki.libsdl.org/SDL2/SDL_GL_GetSwapInterval#return-value.
+		// In lime, we can compare this to the original value to get a boolean.
+		if (!res) {
+			Logs.error('Failed to set VSync mode to ' + value);
+			FlxG.stage.application.window.setVSyncMode(WindowVSyncMode.OFF);
+		}
+	}
 }

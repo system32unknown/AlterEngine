@@ -6,6 +6,7 @@ import openfl.events.UncaughtErrorEvent;
 import openfl.events.ErrorEvent;
 import openfl.errors.Error;
 import lime.system.System;
+import utils.WindowUtil;
 
 /**
  * Global crash handler for capturing and logging uncaught errors.
@@ -91,7 +92,7 @@ class CrashHandler {
 			#if sys logErrorMsg(errMsg); #end
 		} catch (e:Dynamic) Sys.println('Error!\nCouldn\'t save the crash dump because:\n$e');
 
-		utils.system.NativeUtil.showMessageBox("Fatal Uncaught Exception", errMsg, MSG_ERROR);
+		WindowUtil.alert(ERROR, "Fatal Uncaught Exception", errMsg);
 		#if FEATURE_DISCORD_RPC DiscordClient.shutdown(); #end
 		System.exit(1);
 	}
@@ -102,7 +103,7 @@ class CrashHandler {
 			#if sys logErrorMsg(message, true); #end
 		} catch (e:Dynamic) Sys.println('Error!\nCouldn\'t save the critial crash dump because:\n$e');
 
-		utils.system.NativeUtil.showMessageBox("Fatal Uncaught Exception", message, MSG_ERROR);
+		WindowUtil.alert(ERROR, "Fatal Uncaught Exception", message);
 		#if FEATURE_DISCORD_RPC DiscordClient.shutdown(); #end
 		System.exit(1);
 	}

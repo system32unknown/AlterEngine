@@ -97,7 +97,7 @@ class ModSettingsSubState extends BaseOptionsMenu {
 		} catch (e:Dynamic) {
 			var errorTitle:String = 'Mod name: $folder';
 			var errorMsg:String = 'An error occurred: $e';
-			utils.system.NativeUtil.showMessageBox(errorMsg, errorTitle);
+			utils.WindowUtil.alert(ERROR, errorMsg, errorTitle);
 			Logs.error('$errorTitle - $errorMsg');
 			_crashed = true;
 			close();

@@ -38,7 +38,6 @@ class Main extends Sprite {
 
 	@:noCompletion
 	static function __init__():Void {
-		engineVer = lime.app.Application.current.meta.get('version');
 		#if (linux && !debug)
 		if (GamemodeClient.request_start() != 0)
 			Sys.println('Failed to request gamemode start: ${GamemodeClient.error_string()}...');
@@ -48,6 +47,7 @@ class Main extends Sprite {
 
 	public function new() {
 		super();
+		engineVer = lime.app.Application.current.meta.get('version');
 
 		#if FEATURE_LOG_TRACE debug.Logs.init(); #end
 		#if (linux || mac) stage.window.setIcon(lime.graphics.Image.fromFile("icon.png")); #end

@@ -5,22 +5,22 @@
 			{
 				"name": "lime",
 				"link": "https://github.com/FunkinCrew/lime",
-				"branch": "268dacfb2609766e14bef9ea5b669e91501852d2"
+				"branch": "0cdce151aad7aa78688a5de749aabbd43fb1cccd"
 			},
 			{
 				"name": "openfl",
 				"link": "https://github.com/FunkinCrew/openfl",
-				"branch": "74a51908a116d6df74be1083e219abb9fa057636"
+				"branch": "c8c205657007da6a4556707351806367f590b57e"
 			},
 			{
 				"name": "flixel",
 				"link": "https://github.com/FunkinCrew/flixel",
-				"branch": "141f23c400c0508c76d5a09a143f5ce6790f8122"
+				"branch": "85273538e0c9e9273d7830c232d62e78be8d7439"
 			},
 			{
 				"name": "flixel-addons",
 				"link": "https://github.com/FunkinCrew/flixel-addons",
-				"branch": "7628435364c4a45440d1e5db656741b66a8cd2ec"
+				"branch": "922bcc04bb8eac7dd69fc208877d94c8dc239dd2"
 			},
 			{
 				"name": "flixel-animate",
@@ -69,7 +69,8 @@
 			},
 			{
 				"name": "thx.semver",
-				"link": "https://github.com/fponticelli/thx.semver"
+				"link": "https://github.com/FunkinCrew/thx.semver",
+				"branch": "develop"
 			},
 			{
 				"name": "hxcpp",
